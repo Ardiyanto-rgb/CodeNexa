@@ -14,7 +14,7 @@ html {
 body.welcome-body {
   margin: 0;
   padding: 0;
-  background: #f8fafc;
+  background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 42%, #f4f9ff 100%);
   color: #0f172a;
   font-family: var(--font, 'Segoe UI', system-ui, -apple-system, sans-serif);
   width: 100%;
@@ -26,6 +26,45 @@ body.welcome-body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+/* ─── Aksen Latar Biru Muda (fixed agar tidak memicu overflow/zoom-out) ─── */
+.welcome-bg-accents {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-wave-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 36vh;
+  min-height: 200px;
+  display: block;
+}
+
+.bg-curve-right {
+  position: absolute;
+  top: 30%;
+  right: -110px;
+  width: 240px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 50%, rgba(191, 219, 254, 0.55) 0%, rgba(219, 234, 254, 0.25) 65%, transparent 100%);
+}
+
+.bg-wave-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 22vh;
+  min-height: 130px;
+  display: block;
 }
 
 @media (min-height: 640px) {
@@ -118,6 +157,8 @@ main.hero-main {
   flex: 1;
   display: flex;
   align-items: center;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-container {
@@ -311,8 +352,10 @@ main.hero-main {
   text-align: center;
   padding: 14px 24px 20px;
   margin: 0;
-  border-top: 1px solid #e5e7eb;
-  background: #f8fafc;
+  border-top: none;
+  background: transparent;
+  position: relative;
+  z-index: 2;
   flex-shrink: 0;
 }
 
