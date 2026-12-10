@@ -7,19 +7,19 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:       #f4f6fb;
+  --bg:       #f8fafc;
   --surface:  #ffffff;
-  --primary:  #3b5bdb;
-  --primary2: #364fc7;
-  --accent:   #f76707;
-  --green:    #2f9e44;
-  --red:      #e03131;
-  --text:     #1a1a2e;
-  --muted:    #6c757d;
-  --border:   #dee2e6;
-  --radius:   12px;
-  --shadow:   0 2px 12px rgba(0,0,0,.08);
-  --font:     'Segoe UI', system-ui, sans-serif;
+  --primary:  #2563eb;
+  --primary2: #1d4ed8;
+  --accent:   #ea580c;
+  --green:    #16a34a;
+  --red:      #dc2626;
+  --text:     #0f172a;
+  --muted:    #64748b;
+  --border:   #e5e7eb;
+  --radius:   10px;
+  --shadow:   0 1px 3px rgba(15, 23, 42, .05);
+  --font:     'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -77,7 +77,9 @@ kbd {
 
 /* ─── Shared Navbar ─── */
 .navbar {
-  background: var(--surface);
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   padding: 0 24px;
   display: flex;
@@ -87,7 +89,6 @@ kbd {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 1px 6px rgba(0,0,0,.06);
   gap: 16px;
 }
 
@@ -220,26 +221,36 @@ kbd {
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--primary);
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
 }
 
-.btn-sm { padding: 7px 16px; font-size: .82rem; }
+.btn-outline:hover {
+  border-color: #0f172a;
+  color: #0f172a;
+  opacity: 1;
+}
+
+.btn-sm { padding: 7px 14px; font-size: .82rem; }
 
 /* ─── Callout ─── */
 .callout {
-  border-left: 4px solid var(--primary);
-  background: #eef2ff;
-  padding: 14px 16px;
+  border-left: 3px solid var(--primary);
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 16px;
   border-radius: 0 8px 8px 0;
   margin: 16px 0;
-  font-size: .93rem;
+  font-size: .91rem;
+  color: #334155;
 }
 
-.callout.green  { border-color: var(--green);  background: #ebfbee; }
-.callout.orange { border-color: var(--accent);  background: #fff4e6; }
-.callout.red    { border-color: var(--red);     background: #fff5f5; }
+.callout.green  { border-left-color: var(--green);  background: #f0fdf4; }
+.callout.orange { border-left-color: var(--accent); background: #fff7ed; }
+.callout.red    { border-left-color: var(--red);    background: #fef2f2; }
 
 .callout strong:first-child {
   display: block;

@@ -27,72 +27,75 @@
   </nav>
 
   <!-- ════════ GAME PAGE ════════ -->
-  <div class="game-page fade-in">
+  <main class="game-page">
 
-    <!-- Header -->
-    <div class="game-header">
-      <div class="game-badge">🎮 Mini Game Coding</div>
-      <h1>Main Game &amp; Basmi Kejenuhan!</h1>
-      <p>
-        Capek baca materi atau latihan soal? Segarkan pikiranmu sejenak dengan permainan interaktif seputar dunia koding.
+    <!-- Header Ringkas (konsisten dengan Materi & Kuis) -->
+    <header class="game-header">
+      <div class="game-kicker">Mini Game &middot; Latihan Interaktif</div>
+      <h1>Arena Mini Game</h1>
+      <p class="game-lead">
+        Segarkan pikiran sekaligus asah refleks dan daya ingat seputar dasar pemrograman.
       </p>
 
-      <!-- Control Bar & Mode Tabs -->
+      <!-- Baris Kontrol & Mode Game -->
       <div class="game-controls-bar">
-        <div class="game-tabs" role="tablist">
+        <div class="game-tabs" role="tablist" aria-label="Pilih Mode Game">
           <button class="game-tab-btn active" data-game="bug" onclick="setGameMode('bug')">
-            🐞 Basmi Bug!
+            Basmi Bug
           </button>
           <button class="game-tab-btn" data-game="memory" onclick="setGameMode('memory')">
-            🃏 Memory Match
+            Memory Match
           </button>
           <button class="game-tab-btn" data-game="speed" onclick="setGameMode('speed')">
-            ⚡ Tebak Kilat
+            Tebak Kilat
           </button>
         </div>
 
         <button class="sound-toggle-btn" id="sound-toggle-btn" onclick="SoundFX.toggle()" aria-label="Toggle suara efek game">
-          🔊 Suara: ON
+          Suara: Aktif
         </button>
       </div>
 
-      <!-- Stats Bar -->
+      <!-- Strip Statistik Minimalis (konsisten dengan Kuis) -->
       <div class="game-stats-row">
         <div class="game-stat-card">
-          <div class="game-stat-label" id="stat-1-label">Skor</div>
-          <div class="game-stat-value highlight" id="stat-1-val">0</div>
+          <span class="game-stat-label" id="stat-1-label">Skor</span>
+          <span class="game-stat-value highlight" id="stat-1-val">0</span>
         </div>
+        <span class="game-stat-sep" aria-hidden="true"></span>
         <div class="game-stat-card">
-          <div class="game-stat-label" id="stat-2-label">Sisa Waktu</div>
-          <div class="game-stat-value" id="stat-2-val">30s</div>
+          <span class="game-stat-label" id="stat-2-label">Sisa Waktu</span>
+          <span class="game-stat-value" id="stat-2-val">30s</span>
         </div>
+        <span class="game-stat-sep" aria-hidden="true"></span>
         <div class="game-stat-card">
-          <div class="game-stat-label" id="stat-3-label">Combo</div>
-          <div class="game-stat-value" id="stat-3-val">0x</div>
+          <span class="game-stat-label" id="stat-3-label">Combo</span>
+          <span class="game-stat-value" id="stat-3-val">0x</span>
         </div>
+        <span class="game-stat-sep" aria-hidden="true"></span>
         <div class="game-stat-card">
-          <div class="game-stat-label" id="stat-4-label">Rekor Terbaik</div>
-          <div class="game-stat-value" id="stat-4-val">0</div>
+          <span class="game-stat-label" id="stat-4-label">Rekor</span>
+          <span class="game-stat-value" id="stat-4-val">0</span>
         </div>
       </div>
-    </div>
+    </header>
 
     <!-- Game Stage (Canvas / Grid Screen) -->
-    <div class="game-screen-wrapper" id="game-stage">
+    <section class="game-screen-wrapper" id="game-stage" aria-label="Area Permainan">
       <!-- Diisi secara dinamis oleh js/game.js -->
+    </section>
+
+    <!-- Navigasi Bawah -->
+    <div class="game-bottom-nav">
+      <a class="game-nav-link" href="materi.html">&larr; Kembali ke Materi</a>
+      <a class="btn btn-outline btn-sm" href="kuis.html">Latihan Kuis &rarr;</a>
     </div>
 
-    <!-- Action Links -->
-    <div style="margin-top: 36px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-      <a class="btn btn-outline" href="materi.html">📖 Lanjut Belajar Materi</a>
-      <a class="btn btn-outline" href="kuis.html">✏️ Latihan Kuis (10 Soal)</a>
-    </div>
-
-  </div>
+  </main>
 
   <!-- ════════ FOOTER ════════ -->
   <footer>
-    &copy; 2026 CodeNexa &nbsp;·&nbsp; Informatika SMA &nbsp;·&nbsp; Developer ArrZzz
+    &copy; 2026 CodeNexa &nbsp;&middot;&nbsp; Pendidikan Teknologi Informasi &nbsp;&middot;&nbsp; Universitas Nurul Huda
   </footer>
 
   <!-- Scripts -->

@@ -37,7 +37,8 @@ const SoundFX = {
     this.enabled = !this.enabled;
     const btn = document.getElementById('sound-toggle-btn');
     if (btn) {
-      btn.innerHTML = this.enabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+      btn.textContent = this.enabled ? 'Suara: Aktif' : 'Suara: Mati';
+      btn.classList.toggle('is-muted', !this.enabled);
     }
   },
 
