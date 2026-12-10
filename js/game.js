@@ -17,6 +17,68 @@ function escapeHTML(str) {
     .replace(/'/g, '&#39;');
 }
 
+/* ─── 1b. Background Music (BGM) untuk Mini Game ─── */
+const GameBGM = {
+  audio: null,
+  shouldPlay: false,
+
+  init() {
+    if (!this.audio) {
+      try {
+        this.audio = new Audio('audio/game-bgm.mp3');
+        this.audio.loop = true;
+        this.audio.preload = 'auto';
+        this.audio.volume = 0.45;
+      } catch (e) {
+        console.warn('BGM audio init failed:', e);
+      }
+    }
+  },
+
+  start() {
+    this.shouldPlay = true;
+    this.init();
+    if (!this.audio || !SoundFX.enabled) return;
+    try {
+      this.audio.currentTime = 0;
+      const playPromise = this.audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    } catch (e) {
+      console.warn('BGM play error:', e);
+    }
+  },
+
+  pause() {
+    if (this.audio && !this.audio.paused) {
+      this.audio.pause();
+    }
+  },
+
+  resume() {
+    if (!this.shouldPlay || !SoundFX.enabled) return;
+    this.init();
+    if (!this.audio) return;
+    try {
+      const playPromise = this.audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    } catch (e) {
+      console.warn('BGM resume error:', e);
+    }
+  },
+
+  stop() {
+    this.shouldPlay = false;
+    if (this.audio) {
+      this.audio.pause();
+      this.audio.currentTime = 0;
+    }
+  }
+};
+
 /* ─── 1. Web Audio API Synthesizer (Zero External Dependencies) ─── */
 const SoundFX = {
   ctx: null,
@@ -39,6 +101,11 @@ const SoundFX = {
     if (btn) {
       btn.textContent = this.enabled ? 'Suara: Aktif' : 'Suara: Mati';
       btn.classList.toggle('is-muted', !this.enabled);
+    }
+    if (this.enabled) {
+      GameBGM.resume();
+    } else {
+      GameBGM.pause();
     }
   },
 
@@ -249,6 +316,7 @@ const BugSmasher = {
     this.combo = 0;
     this.isPlaying = true;
     this.updateStats();
+    GameBGM.start();
 
     clearInterval(this.timerInterval);
     this.timerInterval = setInterval(() => {
@@ -266,6 +334,7 @@ const BugSmasher = {
     this.isPlaying = false;
     clearInterval(this.timerInterval);
     clearTimeout(this.peepTimeout);
+    GameBGM.stop();
 
     document.querySelectorAll('.bug-hole').forEach(h => h.classList.remove('up'));
 
@@ -394,6 +463,7 @@ const MemoryGame = {
     this.seconds = 0;
     this.flippedCards = [];
     this.isLocked = false;
+    GameBGM.start();
 
     clearInterval(this.timerInterval);
     this.timerInterval = setInterval(() => {
@@ -512,6 +582,7 @@ const MemoryGame = {
 
   victory() {
     clearInterval(this.timerInterval);
+    GameBGM.stop();
     SoundFX.play('win');
 
     const modal = document.getElementById('game-modal');
@@ -598,6 +669,7 @@ const SpeedCode = {
     this.score = 0;
     this.streak = 0;
     this.questions.sort(() => Math.random() - 0.5);
+    GameBGM.start();
     this.nextQuestion();
   },
 
@@ -687,6 +759,7 @@ const SpeedCode = {
   },
 
   finish() {
+    GameBGM.stop();
     SoundFX.play('win');
     const modal = document.getElementById('game-modal');
     modal.innerHTML = `
@@ -722,12 +795,13 @@ let activeGame = 'bug';
 function setGameMode(mode) {
   activeGame = mode;
 
-  // Bersihkan timer lama
+  // Bersihkan timer lama & hentikan musik game sebelumnya
   clearInterval(BugSmasher.timerInterval);
   clearTimeout(BugSmasher.peepTimeout);
   clearInterval(MemoryGame.timerInterval);
   MemoryGame.clearMatchTimeout();
   clearInterval(SpeedCode.timer);
+  GameBGM.stop();
 
   // Update tabs
   document.querySelectorAll('.game-tab-btn').forEach(btn => {
@@ -762,5 +836,6 @@ function setGameMode(mode) {
 
 // Inisialisasi saat DOM siap
 document.addEventListener('DOMContentLoaded', () => {
+  GameBGM.init();
   setGameMode('bug');
 });
