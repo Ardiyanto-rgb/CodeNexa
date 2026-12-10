@@ -342,36 +342,118 @@ footer {
 .overlay.show { display: block; }
 
 /* ─── Fade Animation ─── */
+/* ─── Smooth Page Transitions ─── */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes navSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main, .layout {
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.page-leaving main,
+body.page-leaving .layout,
+body.page-leaving footer {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .fade-in { animation: fadeIn .3s ease; }
 
-/* ─── Responsive Navbar ─── */
-@media (max-width: 768px) {
-  .menu-toggle { display: inline-flex; }
+/* ─── Bottom Navigation Bar (Mobile App Style) ─── */
+.bottom-nav {
+  display: none;
+}
 
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 58px;
-    left: 0; right: 0;
-    background: var(--surface);
-    flex-direction: column;
-    border-bottom: 1px solid var(--border);
-    padding: 10px 16px 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,.1);
-    gap: 2px;
-    z-index: 99;
+/* ─── Responsive Navbar & Bottom Nav ─── */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 72px;
   }
 
-  .nav-links.open { display: flex; }
+  /* Sembunyikan hamburger menu utama karena navigasi pindah ke bawah */
+  #menu-toggle {
+    display: none !important;
+  }
 
-  .nav-link {
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 8px;
+  .nav-links {
+    display: none !important;
+  }
+
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    animation: navSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 4px;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.18s ease, transform 0.14s ease;
+  }
+
+  .bottom-nav-item:active {
+    transform: scale(0.92);
+  }
+
+  .bottom-nav-item:hover {
+    text-decoration: none;
+    color: #1e293b;
+  }
+
+  .bottom-nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 30px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .bottom-nav-item.active {
+    color: #1d4ed8;
+    font-weight: 700;
+  }
+
+  .bottom-nav-item.active .bottom-nav-icon {
+    background: #e0edff;
+    color: #1d4ed8;
   }
 }

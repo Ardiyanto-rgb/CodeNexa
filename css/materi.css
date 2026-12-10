@@ -273,7 +273,7 @@
   transition: width 0.3s ease;
 }
 
-/* Daftar 7 Bab — Card Box Elegan & Minimalis */
+/* Daftar 7 Bab — Card Box Berwarna Soft & Elegan */
 .syllabus-list {
   display: flex;
   flex-direction: column;
@@ -281,23 +281,88 @@
 }
 
 .syllabus-item {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-border-hover: #94a3b8;
+  --num-bg: #f1f5f9;
+  --num-text: #475569;
+  --accent: #2563eb;
+
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 13px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+/* Warna soft per topik bab */
+.syllabus-item[data-ch="0"] {
+  --card-bg: #f5f7ff;
+  --card-border: #dbe4ff;
+  --card-border-hover: #a5b4fc;
+  --num-bg: #e0e7ff;
+  --num-text: #3730a3;
+  --accent: #4f46e5;
+}
+.syllabus-item[data-ch="1"] {
+  --card-bg: #f0f9ff;
+  --card-border: #bae6fd;
+  --card-border-hover: #7dd3fc;
+  --num-bg: #e0f2fe;
+  --num-text: #0369a1;
+  --accent: #0284c7;
+}
+.syllabus-item[data-ch="2"] {
+  --card-bg: #fff7ed;
+  --card-border: #fed7aa;
+  --card-border-hover: #fdba74;
+  --num-bg: #ffedd5;
+  --num-text: #c2410c;
+  --accent: #ea580c;
+}
+.syllabus-item[data-ch="3"] {
+  --card-bg: #eff6ff;
+  --card-border: #bfdbfe;
+  --card-border-hover: #93c5fd;
+  --num-bg: #dbeafe;
+  --num-text: #1d4ed8;
+  --accent: #2563eb;
+}
+.syllabus-item[data-ch="4"] {
+  --card-bg: #fefce8;
+  --card-border: #fde68a;
+  --card-border-hover: #fcd34d;
+  --num-bg: #fef3c7;
+  --num-text: #b45309;
+  --accent: #d97706;
+}
+.syllabus-item[data-ch="5"] {
+  --card-bg: #f5f3ff;
+  --card-border: #ddd6fe;
+  --card-border-hover: #c4b5fd;
+  --num-bg: #ede9fe;
+  --num-text: #6d28d9;
+  --accent: #7c3aed;
+}
+.syllabus-item[data-ch="6"] {
+  --card-bg: #ecfdf5;
+  --card-border: #a7f3d0;
+  --card-border-hover: #6ee7b7;
+  --num-bg: #d1fae5;
+  --num-text: #047857;
+  --accent: #059669;
+}
+
 .syllabus-item:hover {
-  border-color: #cbd5e1;
+  border-color: var(--card-border-hover);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
   transform: translateY(-1px);
 }
 
 .syllabus-item.is-open {
-  border-color: #93c5fd;
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
   transform: none;
 }
 
@@ -322,16 +387,16 @@
 }
 
 .syllabus-trigger:hover .syl-title {
-  color: #1d4ed8;
+  color: var(--accent);
 }
 
 .syl-num {
   font-family: 'Consolas', 'Fira Code', monospace;
   font-size: 0.78rem;
-  font-weight: 700;
-  color: #475569;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  font-weight: 750;
+  color: var(--num-text);
+  background: var(--num-bg);
+  border: 1px solid var(--card-border);
   width: 34px;
   height: 34px;
   border-radius: 9px;
@@ -342,17 +407,14 @@
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.syllabus-item.is-open .syl-num,
-.syllabus-trigger:hover .syl-num {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1d4ed8;
+.syllabus-item.is-open .syl-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .syllabus-item.is-visited .syl-num {
-  background: #f0fdf4;
-  border-color: #bbf7d0;
-  color: #15803d;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 
 .syl-info {
@@ -373,7 +435,7 @@
 
 .syl-sub {
   font-size: 0.79rem;
-  color: #64748b;
+  color: #475569;
   line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
@@ -381,7 +443,7 @@
 }
 
 .syl-chevron {
-  color: #94a3b8;
+  color: #64748b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -391,7 +453,7 @@
 
 .syllabus-item.is-open .syl-chevron {
   transform: rotate(180deg);
-  color: #1d4ed8;
+  color: var(--accent);
 }
 
 .syl-open-btn {
@@ -400,11 +462,11 @@
   margin-left: 4px;
   padding: 6px 12px;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #334155;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--num-text);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 650;
   font-family: inherit;
   cursor: pointer;
   display: inline-flex;
@@ -414,19 +476,39 @@
 }
 
 .syl-open-btn:hover {
-  background: #0f172a;
-  border-color: #0f172a;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
 /* Panel Rincian Sasaran (Expandable) */
 .syllabus-panel {
-  border-top: 1px solid #f1f5f9;
-  background: #fafcff;
+  border-top: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .syllabus-panel-inner {
   padding: 14px 16px 16px 61px;
+}
+
+.syl-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.syl-cta:hover {
+  opacity: 0.9;
 }
 
 .syl-panel-label {

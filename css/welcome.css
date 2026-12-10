@@ -217,31 +217,8 @@ header.navbar-wrapper .nav-links {
 }
 
 @media (max-width: 768px) {
-  header.navbar-wrapper .menu-toggle {
-    display: flex !important;
-  }
-
-  header.navbar-wrapper .nav-links {
-    display: none !important;
-    position: absolute;
-    top: 72px;
-    right: 16px;
-    left: auto;
-    background: #ffffff;
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    padding: 8px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
-    z-index: 999;
-    min-width: 170px;
-    gap: 2px;
-  }
-
-  header.navbar-wrapper .nav-links.open {
-    display: flex !important;
-    animation: fadeInDown 0.2s ease;
+  body.welcome-body {
+    padding-bottom: 0;
   }
 }
 
