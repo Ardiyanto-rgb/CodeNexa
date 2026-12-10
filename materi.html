@@ -86,184 +86,257 @@
 
       <!-- ─────────────────── TUJUAN PEMBELAJARAN (BAB 1 - 7) ─────────────────── -->
       <article class="chapter active" id="chtujuan" aria-labelledby="h1-tujuan">
-        <div class="tp-hero">
-          <span class="chapter-badge">Capaian Pembelajaran &bull; Informatika SMA Kelas X</span>
-          <h1 id="h1-tujuan">Tujuan Pembelajaran (Bab 1 – 7)</h1>
-          <p class="chapter-lead">
-            Selamat datang di modul pembelajaran pemrograman aplikasi dan web. Sebelum memulai petualangan kodingmu, pahami target dan kompetensi yang akan kamu capai di setiap bab berikut ini.
+        <header class="syllabus-header">
+          <div class="syllabus-kicker">Informatika SMA Kelas X &middot; Kurikulum Merdeka</div>
+          <h1 id="h1-tujuan">Tujuan Pembelajaran</h1>
+          <p class="syllabus-lead">
+            Pilih bab untuk melihat sasaran kompetensi, atau langsung buka materinya.
           </p>
-        </div>
+          <div class="syllabus-meta-bar">
+            <div class="syllabus-meta-tags">
+              <span>7 Bab</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Praktik Kode</span>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>Kuis &amp; Game</span>
+            </div>
+            <div class="syllabus-progress" id="syllabus-progress" aria-live="polite">
+              <span id="syllabus-progress-text">0/7 dibuka</span>
+              <span class="syllabus-progress-track"><span class="syllabus-progress-fill" id="syllabus-progress-fill"></span></span>
+            </div>
+          </div>
+        </header>
 
-        <!-- Info Highlights -->
-        <div class="tp-stats-banner">
-          <div class="tp-stat-item">
-            <span class="tp-stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-5"/><path d="M6 2v20"/></svg>
-            </span>
-            <div>
-              <strong>7 Bab Terstruktur</strong>
-              <span>Dari logika komputasional hingga aplikasi web nyata</span>
-            </div>
-          </div>
-          <div class="tp-stat-item">
-            <span class="tp-stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </span>
-            <div>
-              <strong>Praktik Langsung</strong>
-              <span>Disertai contoh kode, simulasi, kuis, dan mini game</span>
-            </div>
-          </div>
-          <div class="tp-stat-item">
-            <span class="tp-stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </span>
-            <div>
-              <strong>Kurikulum Merdeka</strong>
-              <span>Fase E (Kelas X SMA) Elemen Algoritma &amp; Pemrograman</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="tp-grid">
+        <div class="syllabus-list" id="syllabus-list">
           <!-- Bab 1 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 1</span>
+          <div class="syllabus-item" data-ch="0">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(0)" aria-expanded="false" aria-controls="syl-panel-0">
+                <span class="syl-num">01</span>
+                <span class="syl-info">
+                  <span class="syl-title">Dasar Algoritma &amp; Pemrograman</span>
+                  <span class="syl-sub">Flowchart, pseudocode, variabel, percabangan &amp; perulangan</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(0)" title="Buka Bab 1">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>Dasar Algoritma &amp; Pemrograman</h3>
-            <p class="tp-desc">Membangun fondasi logika berpikir komputasional sebelum menulis kode pertamamu.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Memahami definisi algoritma serta 5 kriteria algoritma yang baik dan efektif.</li>
-              <li>Mampu membaca dan menyusun representasi logika menggunakan <strong>flowchart</strong> dan <strong>pseudocode</strong>.</li>
-              <li>Menguasai konsep variabel, konstanta, dan tipe data dasar komputer.</li>
-              <li>Menerapkan struktur kontrol logika <strong>percabangan</strong> (if-else) dan <strong>perulangan</strong> (looping).</li>
-              <li>Menerapkan prinsip praktik baik penulisan kode yang bersih, bermakna, dan mudah dipelihara.</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(0)">Pelajari Bab 1 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-0" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Memahami definisi algoritma serta 5 kriteria algoritma yang baik dan efektif.</li>
+                  <li>Membaca dan menyusun logika menggunakan <strong>flowchart</strong> dan <strong>pseudocode</strong>.</li>
+                  <li>Menguasai konsep variabel, konstanta, dan tipe data dasar komputer.</li>
+                  <li>Menerapkan struktur kontrol <strong>percabangan</strong> (if-else) dan <strong>perulangan</strong> (looping).</li>
+                  <li>Menerapkan praktik baik penulisan kode yang bersih dan mudah dipelihara.</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(0)">Mulai Pelajari Bab 1 &rarr;</button>
+              </div>
+            </div>
           </div>
 
           <!-- Bab 2 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 2</span>
+          <div class="syllabus-item" data-ch="1">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(1)" aria-expanded="false" aria-controls="syl-panel-1">
+                <span class="syl-num">02</span>
+                <span class="syl-info">
+                  <span class="syl-title">Bagaimana Web Bekerja</span>
+                  <span class="syl-sub">Client-server, HTTP/HTTPS, DNS, dan struktur URL</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(1)" title="Buka Bab 2">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>Bagaimana Web Bekerja</h3>
-            <p class="tp-desc">Menyingkap teknologi jaringan dan infrastruktur di balik internet modern.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Menjelaskan arsitektur komputasi <strong>Client &ndash; Server</strong> dalam interaksi web.</li>
-              <li>Memahami alur siklus permintaan dan respons (<strong>Request &ndash; Response cycle</strong>).</li>
-              <li>Menganalisis perbedaan serta tingkat keamanan protokol <strong>HTTP</strong> dan <strong>HTTPS (SSL/TLS)</strong>.</li>
-              <li>Memahami peran <strong>Domain Name System (DNS)</strong> dalam memetakan nama domain ke alamat IP.</li>
-              <li>Membedah anatomi struktur URL (protokol, domain/host, port, path, query string, dan hash).</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(1)">Pelajari Bab 2 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-1" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Menjelaskan arsitektur <strong>Client &ndash; Server</strong> dalam interaksi web.</li>
+                  <li>Memahami alur siklus permintaan dan respons (<strong>Request &ndash; Response</strong>).</li>
+                  <li>Menganalisis perbedaan keamanan protokol <strong>HTTP</strong> dan <strong>HTTPS (SSL/TLS)</strong>.</li>
+                  <li>Memahami peran <strong>DNS</strong> dalam memetakan nama domain ke alamat IP.</li>
+                  <li>Membedah anatomi struktur URL (protokol, host, port, path, query, dan hash).</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(1)">Mulai Pelajari Bab 2 &rarr;</button>
+              </div>
+            </div>
           </div>
 
           <!-- Bab 3 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 3</span>
+          <div class="syllabus-item" data-ch="2">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(2)" aria-expanded="false" aria-controls="syl-panel-2">
+                <span class="syl-num">03</span>
+                <span class="syl-info">
+                  <span class="syl-title">HTML: Struktur Halaman Web</span>
+                  <span class="syl-sub">Elemen dasar, tag esensial, HTML semantik, dan formulir</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(2)" title="Buka Bab 3">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>HTML: Struktur Halaman Web</h3>
-            <p class="tp-desc">Mempelajari kerangka dasar dan semantik dalam membangun konten halaman web.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Memahami peran HTML sebagai bahasa markah pembangun struktur web.</li>
-              <li>Menguasai anatomi elemen HTML: tag pembuka, atribut, konten, dan tag penutup.</li>
-              <li>Menyusun dokumen HTML standar lengkap (&lt;!DOCTYPE&gt;, &lt;html&gt;, &lt;head&gt;, &lt;body&gt;).</li>
-              <li>Menggunakan tag-tag esensial: heading, paragraf, tautan (&lt;a&gt;), gambar (&lt;img&gt;), list, dan tabel.</li>
-              <li>Menerapkan <strong>HTML Semantik</strong> (&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;footer&gt;) untuk aksesibilitas &amp; SEO.</li>
-              <li>Membuat formulir input interaktif (&lt;form&gt;, &lt;input&gt;, &lt;select&gt;, &lt;button&gt;).</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(2)">Pelajari Bab 3 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-2" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Memahami peran HTML sebagai bahasa markah pembangun struktur web.</li>
+                  <li>Menguasai anatomi elemen: tag pembuka, atribut, konten, dan tag penutup.</li>
+                  <li>Menyusun dokumen HTML standar (&lt;!DOCTYPE&gt;, &lt;html&gt;, &lt;head&gt;, &lt;body&gt;).</li>
+                  <li>Menggunakan tag esensial: heading, paragraf, tautan, gambar, list, dan tabel.</li>
+                  <li>Menerapkan <strong>HTML Semantik</strong> untuk aksesibilitas dan SEO.</li>
+                  <li>Membuat formulir input interaktif (&lt;form&gt;, &lt;input&gt;, &lt;select&gt;, &lt;button&gt;).</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(2)">Mulai Pelajari Bab 3 &rarr;</button>
+              </div>
+            </div>
           </div>
 
           <!-- Bab 4 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 4</span>
+          <div class="syllabus-item" data-ch="3">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(3)" aria-expanded="false" aria-controls="syl-panel-3">
+                <span class="syl-num">04</span>
+                <span class="syl-info">
+                  <span class="syl-title">CSS: Tampilan &amp; Tata Letak</span>
+                  <span class="syl-sub">Selektor, Box Model, Flexbox, dan desain responsif</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(3)" title="Buka Bab 4">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>CSS: Tampilan &amp; Tata Letak</h3>
-            <p class="tp-desc">Menghias, memberi gaya, dan mengatur tata letak antarmuka web yang rapi dan memukau.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Memahami 3 metode penerapan CSS (inline, internal, dan external stylesheet).</li>
-              <li>Menguasai selektor dasar: element, class, ID, dan hierarki spesifisitas (*cascade*).</li>
-              <li>Memahami konsep vital <strong>Box Model</strong>: margin, border, padding, dan content.</li>
-              <li>Membangun layout modern satu dimensi yang fleksibel menggunakan <strong>CSS Flexbox</strong>.</li>
-              <li>Menerapkan prinsip <strong>Responsive Web Design</strong> dengan media queries agar ramah di HP dan laptop.</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(3)">Pelajari Bab 4 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-3" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Memahami 3 metode penerapan CSS (inline, internal, dan external stylesheet).</li>
+                  <li>Menguasai selektor dasar (element, class, ID) dan hierarki spesifisitas.</li>
+                  <li>Memahami <strong>Box Model</strong>: margin, border, padding, dan content.</li>
+                  <li>Membangun layout fleksibel menggunakan <strong>CSS Flexbox</strong>.</li>
+                  <li>Menerapkan <strong>Responsive Web Design</strong> dengan media queries.</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(3)">Mulai Pelajari Bab 4 &rarr;</button>
+              </div>
+            </div>
           </div>
 
           <!-- Bab 5 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 5</span>
+          <div class="syllabus-item" data-ch="4">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(4)" aria-expanded="false" aria-controls="syl-panel-4">
+                <span class="syl-num">05</span>
+                <span class="syl-info">
+                  <span class="syl-title">JavaScript: Interaktivitas Web</span>
+                  <span class="syl-sub">Variabel modern, manipulasi DOM, dan Event Listener</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(4)" title="Buka Bab 5">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>JavaScript: Interaktivitas Web</h3>
-            <p class="tp-desc">Menghidupkan halaman web statis agar interaktif dan merespons aksi pengguna secara langsung.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Memahami kedudukan JavaScript sebagai bahasa pemrograman interaktif sisi klien (client-side).</li>
-              <li>Mendeklarasikan variabel modern (<code>let</code>, <code>const</code>) dan memahami tipe data di JS.</li>
-              <li>Memanipulasi <strong>Document Object Model (DOM)</strong>: memilih, membaca, dan mengubah elemen HTML.</li>
-              <li>Menangani interaksi pengguna melalui <strong>Event Listener</strong> (<code>click</code>, <code>input</code>, <code>submit</code>).</li>
-              <li>Mampu membangun mini proyek web interaktif (studi kasus aplikasi Todo List).</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(4)">Pelajari Bab 5 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-4" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Memahami peran JavaScript sebagai bahasa pemrograman sisi klien.</li>
+                  <li>Mendeklarasikan variabel modern (<code>let</code>, <code>const</code>) dan tipe data JS.</li>
+                  <li>Memanipulasi <strong>DOM</strong> untuk memilih, membaca, dan mengubah elemen HTML.</li>
+                  <li>Menangani aksi pengguna melalui <strong>Event Listener</strong> (<code>click</code>, <code>input</code>, <code>submit</code>).</li>
+                  <li>Membangun mini proyek web interaktif (studi kasus Todo List).</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(4)">Mulai Pelajari Bab 5 &rarr;</button>
+              </div>
+            </div>
           </div>
 
           <!-- Bab 6 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 6</span>
+          <div class="syllabus-item" data-ch="5">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(5)" aria-expanded="false" aria-controls="syl-panel-5">
+                <span class="syl-num">06</span>
+                <span class="syl-info">
+                  <span class="syl-title">Dari Web ke Aplikasi</span>
+                  <span class="syl-sub">Spektrum aplikasi, SDLC, REST API, dan Git/GitHub</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(5)" title="Buka Bab 6">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>Dari Web ke Aplikasi</h3>
-            <p class="tp-desc">Mengenal ekosistem aplikasi modern, REST API, dan kolaborasi kode dengan Git.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Membedakan spektrum aplikasi: Web Statis, Web App (SPA), Progressive Web App (PWA), Hybrid, dan Native.</li>
-              <li>Memahami tahapan <strong>Software Development Life Cycle (SDLC)</strong>: analisis, desain, implementasi, uji, rilis.</li>
-              <li>Memahami konsep <strong>REST API</strong> dan pertukaran data format JSON antara Frontend dan Backend.</li>
-              <li>Mengenal fungsi sistem kendali versi (<strong>Git &amp; GitHub</strong>) untuk melacak revisi dan kerja sama tim.</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(5)">Pelajari Bab 6 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-5" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Membedakan Web Statis, Web App (SPA), PWA, Hybrid, dan Native.</li>
+                  <li>Memahami tahapan <strong>SDLC</strong>: analisis, desain, implementasi, uji, dan rilis.</li>
+                  <li>Memahami konsep <strong>REST API</strong> dan pertukaran data JSON.</li>
+                  <li>Mengenal kendali versi (<strong>Git &amp; GitHub</strong>) untuk kolaborasi tim.</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(5)">Mulai Pelajari Bab 6 &rarr;</button>
+              </div>
+            </div>
           </div>
 
           <!-- Bab 7 -->
-          <div class="tp-card">
-            <div class="tp-card-header">
-              <span class="tp-number-badge">Bab 7</span>
+          <div class="syllabus-item" data-ch="6">
+            <div class="syllabus-row">
+              <button type="button" class="syllabus-trigger" onclick="toggleSyllabus(6)" aria-expanded="false" aria-controls="syl-panel-6">
+                <span class="syl-num">07</span>
+                <span class="syl-info">
+                  <span class="syl-title">Etika, Keamanan &amp; Lisensi</span>
+                  <span class="syl-sub">Keamanan web dasar, lisensi Open Source, dan etika digital</span>
+                </span>
+                <span class="syl-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <button type="button" class="syl-open-btn" onclick="showChapter(6)" title="Buka Bab 7">
+                Buka <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
-            <h3>Etika, Keamanan &amp; Lisensi</h3>
-            <p class="tp-desc">Menjadi pengembang berintegritas tinggi, sadar keamanan siber, dan taat hukum lisensi.</p>
-            <div class="tp-targets-title">Sasaran Pembelajaran:</div>
-            <ul class="tp-list">
-              <li>Mengenali 3 ancaman keamanan web dasar pemula (XSS, SQL Injection, Credential Stuffing) &amp; pencegahannya.</li>
-              <li>Memahami jenis-jenis lisensi kode sumber terbuka (Open Source): MIT, Apache 2.0, GPL, dan hak cipta karya.</li>
-              <li>Menerapkan prinsip etika digital, perlindungan privasi data pengguna, dan pencegahan plagiarisme.</li>
-              <li>Mengetahui peta jalan (*roadmap*) pengembangan keahlian pemrograman lebih lanjut pasca SMA.</li>
-            </ul>
-            <button class="btn btn-sm btn-outline tp-card-btn" onclick="showChapter(6)">Pelajari Bab 7 &rarr;</button>
+            <div class="syllabus-panel" id="syl-panel-6" hidden>
+              <div class="syllabus-panel-inner">
+                <div class="syl-panel-label">Sasaran Pembelajaran</div>
+                <ul class="syl-targets">
+                  <li>Mengenali ancaman keamanan web dasar (XSS, SQL Injection, Credential Stuffing).</li>
+                  <li>Memahami lisensi Open Source (MIT, Apache 2.0, GPL) dan hak cipta.</li>
+                  <li>Menerapkan etika digital, privasi data pengguna, dan pencegahan plagiarisme.</li>
+                  <li>Mengetahui peta jalan pengembangan keahlian pemrograman pasca SMA.</li>
+                </ul>
+                <button type="button" class="syl-cta" onclick="showChapter(6)">Mulai Pelajari Bab 7 &rarr;</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Callout Banner Pembelajaran -->
-        <div class="callout" style="margin-top: 32px; background: #f0fdf4; border-color: #86efac;">
-          <strong style="color: #166534;">Tips Belajar Efektif di CodeNexa:</strong>
-          <span style="color: #15803d;">
-            Pelajari setiap materi secara berurutan, coba langsung contoh kodenya, lalu uji pemahamanmu dengan mengikuti <strong>Kuis Interaktif</strong> dan <strong>Mini Game</strong> di akhir sesi!
-          </span>
-        </div>
-
-        <div class="progress-nav" style="justify-content: flex-end;">
-          <button class="btn btn-primary" onclick="showChapter(0)" style="font-weight: 700; padding: 12px 24px;">
-            Mulai Belajar: Bab 1 &rarr;
+        <div class="syllabus-footer-action">
+          <button type="button" class="btn btn-primary" onclick="showChapter(0)">
+            Mulai dari Bab 1 &rarr;
           </button>
+          <a class="syllabus-quiz-link" href="kuis.html">Langsung ke Kuis</a>
         </div>
       </article>
 

@@ -192,147 +192,318 @@
   flex-wrap: wrap;
 }
 
-/* ─── Tujuan Pembelajaran Styling ─── */
-.tp-hero {
-  margin-bottom: 24px;
+/* ─── Tujuan Pembelajaran (Silabus Minimalis & Interaktif) ─── */
+.syllabus-header {
+  margin-bottom: 20px;
 }
 
-.tp-stats-banner {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 28px;
-}
-
-.tp-stat-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.tp-stat-icon {
-  font-size: 1.5rem;
-  background: #fff;
-  border-radius: 10px;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  flex-shrink: 0;
-}
-
-.tp-stat-item strong {
-  display: block;
-  font-size: 0.92rem;
-  color: #0f172a;
-}
-
-.tp-stat-item span {
-  display: block;
-  font-size: 0.78rem;
+.syllabus-kicker {
+  font-size: 0.76rem;
+  font-weight: 600;
   color: #64748b;
-  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
 }
 
-.tp-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
+.syllabus-header h1 {
+  font-size: clamp(1.5rem, 3.6vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  margin: 0 0 6px;
 }
 
-.tp-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 22px 24px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  position: relative;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+.syllabus-lead {
+  font-size: 0.94rem;
+  color: #475569;
+  margin: 0 0 16px;
+  line-height: 1.5;
 }
 
-.tp-card:hover {
-  transform: translateY(-2px);
-  border-color: #93c5fd;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
-}
-
-.tp-card-header {
+.syllabus-meta-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  color: #475569;
 }
 
-.tp-number-badge {
-  background: #eff6ff;
-  color: #2563eb;
-  font-weight: 700;
+.syllabus-meta-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.meta-sep {
+  color: #cbd5e1;
+}
+
+.syllabus-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.78rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.tp-card-icon {
-  font-size: 1.4rem;
-}
-
-.tp-card h3 {
-  font-size: 1.15rem;
-  font-weight: 750;
-  color: #0f172a;
-  margin: 0 0 6px 0;
-}
-
-.tp-desc {
-  font-size: 0.88rem;
+  font-weight: 600;
   color: #64748b;
-  margin-bottom: 14px;
-  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
-.tp-targets-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #1e293b;
-  margin-bottom: 8px;
+.syllabus-progress-track {
+  width: 68px;
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.syllabus-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #2563eb;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Daftar 7 Bab */
+.syllabus-list {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.syllabus-item {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.15s ease;
+}
+
+.syllabus-item:last-child {
+  border-bottom: none;
+}
+
+.syllabus-item.is-open {
+  background: #f8fafc;
+}
+
+.syllabus-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.syllabus-trigger {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 14px;
+  padding: 13px 14px 13px 16px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: background-color 0.15s ease;
 }
 
-.tp-list {
-  padding-left: 20px;
-  margin-bottom: 16px;
+.syllabus-trigger:hover {
+  background: #f8fafc;
 }
 
-.tp-list li {
-  font-size: 0.86rem;
+.syllabus-item.is-open .syllabus-trigger:hover {
+  background: #f1f5f9;
+}
+
+.syl-num {
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.syllabus-item.is-open .syl-num,
+.syllabus-trigger:hover .syl-num {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.syllabus-item.is-visited .syl-num {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.syl-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.syl-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.syl-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.syl-chevron {
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.syllabus-item.is-open .syl-chevron {
+  transform: rotate(180deg);
+  color: #1d4ed8;
+}
+
+.syl-open-btn {
+  flex-shrink: 0;
+  align-self: center;
+  margin-right: 12px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.syl-open-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Panel Rincian Sasaran (Expandable) */
+.syllabus-panel {
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.syllabus-panel-inner {
+  padding: 14px 18px 16px 60px;
+}
+
+.syl-panel-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.syl-targets {
+  padding-left: 18px;
+  margin: 0 0 14px;
+}
+
+.syl-targets li {
+  font-size: 0.85rem;
   color: #334155;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   line-height: 1.45;
 }
 
-.tp-card-btn {
+.syl-targets li:last-child {
+  margin-bottom: 0;
+}
+
+.syl-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
   font-size: 0.82rem;
-  padding: 6px 14px;
-  border-radius: 8px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.syl-cta:hover {
+  background: #1e40af;
+}
+
+/* Footer aksi bawah daftar bab */
+.syllabus-footer-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.syllabus-quiz-link {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.syllabus-quiz-link:hover {
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+  text-decoration: none;
 }
 
 /* ─── Per-Chapter Learning Objectives Box ─── */
 .learning-objectives-box {
-  background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
-  border: 1px solid #bfdbfe;
-  border-left: 4px solid #2563eb;
-  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #2563eb;
+  border-radius: 8px;
   padding: 14px 18px;
   margin: 18px 0 24px;
 }
@@ -341,8 +512,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.92rem;
-  color: #1e3a8a;
+  font-size: 0.9rem;
+  color: #0f172a;
   margin-bottom: 8px;
 }
 
@@ -353,18 +524,13 @@
 
 .lob-list li {
   font-size: 0.86rem;
-  color: #1e40af;
+  color: #334155;
   margin-bottom: 4px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* ─── Mobile Sidebar ─── */
 @media (max-width: 768px) {
-  .tp-stats-banner {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .layout { flex-direction: column; }
 
   .sidebar {
@@ -381,10 +547,39 @@
 
   .sidebar.open { transform: translateX(0); }
 
-  .main-content { padding: 24px 18px; }
+  .main-content { padding: 20px 16px; }
 }
 
 @media (max-width: 480px) {
-  .main-content { padding: 18px 14px; }
+  .main-content { padding: 16px 14px; }
   .progress-nav .btn { flex: 1; justify-content: center; }
+
+  .syllabus-trigger {
+    padding: 11px 10px 11px 12px;
+    gap: 10px;
+  }
+
+  .syl-num {
+    width: 27px;
+    height: 27px;
+    font-size: 0.75rem;
+  }
+
+  .syl-title {
+    font-size: 0.88rem;
+  }
+
+  .syl-sub {
+    font-size: 0.75rem;
+  }
+
+  .syl-open-btn {
+    margin-right: 10px;
+    padding: 5px 9px;
+    font-size: 0.74rem;
+  }
+
+  .syllabus-panel-inner {
+    padding: 12px 14px 14px 14px;
+  }
 }
