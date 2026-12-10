@@ -25,17 +25,22 @@
           <img src="img/logo.png" alt="Logo CodeNexa" class="logo-img" />
           <span class="logo-text">Code<span class="logo-accent">Nexa</span></span>
         </a>
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          onclick="toggleNav()"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-        >
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
+        <div class="nav-actions">
+          <span class="nav-univ-logo" title="Universitas Nurul Huda">
+            <img src="img/logo-unuha.png" alt="Logo Universitas Nurul Huda" />
+          </span>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            onclick="toggleNav()"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
         <div class="nav-links" id="nav-links">
           <a class="nav-link active" href="index.html">Beranda</a>
           <a class="nav-link" href="materi.html">Materi</a>
@@ -50,21 +55,6 @@
       <section class="hero-container">
         <!-- Hero Text & CTA -->
         <div class="hero-content">
-          <!-- Lencana Institusi -->
-          <div class="institution-badge">
-            <span class="institution-logo-wrap">
-              <img
-                src="img/logo-unuha.png"
-                alt="Logo Universitas Nurul Huda"
-                class="institution-logo"
-              />
-            </span>
-            <span class="institution-text">
-              <strong>Universitas Nurul Huda</strong>
-              <span>Media Pembelajaran Interaktif</span>
-            </span>
-          </div>
-
           <!-- Main Heading -->
           <h1 class="hero-title">
             <span class="title-line">Belajar</span>
@@ -126,11 +116,12 @@
 
     <!-- ════════ FOOTER (kredit pengembang) ════════ -->
     <footer class="simple-landing-footer">
-      <span>Dikembangkan oleh <strong>Meilana Ardiyanto</strong></span>
-      <span class="footer-sep" aria-hidden="true">|</span>
-      <span>2483207048</span>
-      <span class="footer-sep footer-sep-last" aria-hidden="true">|</span>
-      <span class="footer-prodi">Pendidikan Teknologi Informasi</span>
+      <p class="credit-name">Dikembangkan oleh <strong>Meilana Ardiyanto</strong></p>
+      <p class="credit-meta">
+        <span>NIM 2483207048</span>
+        <span class="credit-dot" aria-hidden="true"></span>
+        <span>Pendidikan Teknologi Informasi</span>
+      </p>
     </footer>
 
     <script src="js/app.js"></script>
