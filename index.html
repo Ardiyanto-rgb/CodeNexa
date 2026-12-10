@@ -9,28 +9,19 @@
     <title>CodeNexa | Platform Pembelajaran Pemrograman</title>
     <meta
       name="description"
-      content="Platform pembelajaran interaktif Pemrograman Aplikasi dan Web untuk SMA Kelas X. Pelajari algoritma, HTML, CSS, hingga JavaScript secara menyenangkan."
+      content="Platform pembelajaran interaktif Pemrograman Aplikasi dan Web untuk SMA Kelas X. Pelajari algoritma, HTML, CSS, hingga JavaScript secara terstruktur."
     />
-    <!-- Favicon (Logo di Tab Browser) -->
     <link rel="icon" type="image/png" href="img/logo.png" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/welcome.css" />
   </head>
   <body class="welcome-body">
-    <!-- ════════ BACKGROUND SHAPES & DECORATIONS ════════ -->
-    <div class="bg-decor" aria-hidden="true">
-      <div class="blob-shape-top-left"></div>
-      <div class="blob-shape-mid-right"></div>
-    </div>
-
-    <!-- ════════ FLOATING NAVBAR ════════ -->
+    <!-- ════════ HEADER ════════ -->
     <header class="navbar-wrapper">
-      <nav class="navbar floating-navbar" aria-label="Navigasi Utama">
+      <nav class="navbar floating-navbar" aria-label="Identitas Platform">
         <a href="index.html" class="nav-logo" aria-label="CodeNexa Beranda">
           <img src="img/logo.png" alt="Logo CodeNexa" class="logo-img" />
-          <span class="logo-text"
-            >Code<span class="logo-accent">Nexa</span></span
-          >
+          <span class="logo-text">Code<span class="logo-accent">Nexa</span></span>
         </a>
         <div class="nav-actions">
           <span class="nav-univ-logo" title="Universitas Nurul Huda">
@@ -40,61 +31,65 @@
       </nav>
     </header>
 
-    <!-- ════════ HERO (satu layar) ════════ -->
+    <!-- ════════ HERO ════════ -->
     <main class="hero-main">
       <section class="hero-container">
-        <!-- Hero Text & CTA -->
         <div class="hero-content">
-          <!-- Main Heading -->
+          <div class="hero-kicker">Informatika SMA Kelas X</div>
+
           <h1 class="hero-title">
             <span class="title-line">Belajar</span>
-            <span class="title-line title-highlight">
-              Pemrograman
-              <svg
-                class="brush-underline"
-                viewBox="0 0 170 14"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 10C50 3 120 3 166 10"
-                  stroke="#2563eb"
-                  stroke-width="4.5"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </span>
+            <span class="title-line title-highlight">Pemrograman</span>
             <span class="title-line">Aplikasi &amp; Web</span>
           </h1>
 
-          <!-- CTA -->
+          <p class="hero-subtitle">
+            Algoritma, HTML, CSS, hingga JavaScript dalam materi terstruktur,
+            kuis interaktif, dan mini game.
+          </p>
+
           <div class="hero-cta-wrapper">
-            <a
-              href="materi.html#tujuan"
-              class="btn-start-learning"
-              id="btn-mulai-belajar"
-            >
-              <span class="btn-text">Mulai Belajar</span>
-              <span class="btn-arrow">&rarr;</span>
+            <a href="materi.html#tujuan" class="btn-start-learning" id="btn-mulai-belajar">
+              Mulai Belajar
             </a>
             <a href="kuis.html" class="btn-secondary-link">Coba Kuis</a>
           </div>
 
-          <!-- Fitur ringkas -->
-          <ul class="feature-chips" aria-label="Keunggulan Platform">
-            <li><span class="chip-dot dot-green"></span>Materi Terstruktur</li>
-            <li><span class="chip-dot dot-purple"></span>Kuis Interaktif</li>
-            <li><span class="chip-dot dot-orange"></span>Mini Game</li>
-          </ul>
+          <!-- Kategori Berjalan (Marquee kanan ke kiri) -->
+          <div class="category-marquee" aria-label="Fitur Pembelajaran">
+            <div class="marquee-track">
+              <div class="marquee-group">
+                <span class="marquee-item">Materi Terstruktur</span>
+                <span class="marquee-sep" aria-hidden="true">/</span>
+                <span class="marquee-item">7 Bab Kurikulum</span>
+                <span class="marquee-sep" aria-hidden="true">/</span>
+                <span class="marquee-item">Praktik Kode</span>
+                <span class="marquee-sep" aria-hidden="true">/</span>
+                <span class="marquee-item">Kuis Interaktif</span>
+                <span class="marquee-sep" aria-hidden="true">/</span>
+                <span class="marquee-item">Mini Game</span>
+                <span class="marquee-sep" aria-hidden="true">/</span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">Materi Terstruktur</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">7 Bab Kurikulum</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Praktik Kode</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Kuis Interaktif</span>
+                <span class="marquee-sep">/</span>
+                <span class="marquee-item">Mini Game</span>
+                <span class="marquee-sep">/</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Hero Illustration -->
         <div class="hero-visual">
-          <div class="visual-glow-backdrop"></div>
           <img
             src="img/hero-laptop-transparent.png"
-            alt="Ilustrasi Laptop Pemrograman dengan buku HTML, CSS, JavaScript dan tanaman"
+            alt="Ilustrasi Laptop Pemrograman dengan buku HTML, CSS, dan JavaScript"
             class="hero-illustration-img"
             loading="eager"
           />
@@ -102,11 +97,9 @@
       </section>
     </main>
 
-    <!-- ════════ FOOTER (kredit pengembang) ════════ -->
+    <!-- ════════ FOOTER ════════ -->
     <footer class="simple-landing-footer">
-      <p class="credit-name">
-        Dikembangkan oleh <strong>Meilana Ardiyanto</strong>
-      </p>
+      <p class="credit-name">Dikembangkan oleh <strong>Meilana Ardiyanto</strong></p>
       <p class="credit-meta">
         <span>NIM 2483207048</span>
         <span class="credit-dot" aria-hidden="true"></span>
