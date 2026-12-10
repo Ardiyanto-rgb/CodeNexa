@@ -6,6 +6,17 @@
 
 'use strict';
 
+/* ─── Helper Escape HTML agar tag kode di soal/opsi tampil utuh ─── */
+function escapeQuizHTML(str) {
+  if (typeof str !== 'string') return str;
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /* ─── Helper Acak Array ─── */
 function shuffleArray(arr) {
   const a = [...arr];
@@ -44,22 +55,25 @@ class QuizSession {
     const LABELS = ['A', 'B', 'C', 'D'];
 
     const questionsHtml = this.questions.map((q, qi) => {
-      const optsHtml = q.opts.map((opt, oi) => `
+      const optsHtml = q.opts.map((opt, oi) => {
+        const safeOpt = escapeQuizHTML(opt);
+        return `
         <button
           class="opt-btn"
           id="opt-${qi}-${oi}"
           onclick="ActiveQuiz.answer(${qi}, ${oi})"
-          aria-label="Pilihan ${LABELS[oi]}: ${opt}"
+          aria-label="Pilihan ${LABELS[oi]}: ${safeOpt}"
         >
           <span class="opt-label">${LABELS[oi]}</span>
-          <span class="opt-text">${opt}</span>
+          <span class="opt-text">${safeOpt}</span>
         </button>
-      `).join('');
+      `;
+      }).join('');
 
       return `
         <div class="question-item" id="qi-${qi}">
           <div class="question-text">
-            <span class="question-num">${qi + 1}.</span> ${q.q}
+            <span class="question-num">${qi + 1}.</span> ${escapeQuizHTML(q.q)}
           </div>
           <div class="options-grid">${optsHtml}</div>
           <div class="feedback-box" id="fb-${qi}"></div>
@@ -68,18 +82,17 @@ class QuizSession {
     }).join('');
 
     container.innerHTML = `
-      <div class="quiz-block fade-in">
+      <div class="quiz-block">
         <div class="quiz-block-header">
           <div>
-            <div class="quiz-block-title">
-              ✏️ &nbsp;${this.title}
-            </div>
-            <div class="quiz-block-subtitle">10 Soal Pilihan Ganda Interaktif</div>
+            <div class="quiz-block-title">${this.title}</div>
+            <div class="quiz-block-subtitle">10 soal acak &middot; pilih satu jawaban terbaik</div>
           </div>
           <div class="quiz-meta">
-            <span class="quiz-block-badge" id="counter-badge">
-              0 / ${this.questions.length} dijawab
-            </span>
+            <span class="quiz-block-badge" id="counter-badge">0 / ${this.questions.length}</span>
+            <button type="button" class="quiz-mini-action" onclick="ActiveQuiz.resetNew()" title="Acak 10 soal baru">
+              Acak Soal
+            </button>
           </div>
         </div>
 
@@ -89,22 +102,20 @@ class QuizSession {
 
         <!-- Completion Card (Muncul setelah 10 soal dijawab) -->
         <div class="completion-card" id="completion-card" style="display:none;">
-          <div class="completion-icon" id="comp-icon">🎉</div>
-          <h3 class="completion-title" id="comp-title">Kuis Selesai!</h3>
+          <div class="completion-kicker">Hasil Evaluasi</div>
+          <div class="completion-grade" id="comp-grade">0</div>
+          <h3 class="completion-title" id="comp-title">Kuis Selesai</h3>
           <p class="completion-desc" id="comp-desc">Kamu telah menyelesaikan seluruh 10 soal.</p>
-          <div class="completion-score-badge" id="comp-score">Skor: 0 / 10 (Nilai: 0)</div>
+          <div class="completion-score-meta" id="comp-score">Skor: 0 / 10 benar</div>
           <div class="completion-actions">
-            <button class="btn btn-primary" onclick="ActiveQuiz.resetNew()">
-              🔄 Acak 10 Soal Baru
+            <button class="btn btn-primary btn-sm" onclick="ActiveQuiz.resetNew()">
+              Acak 10 Soal Baru
             </button>
-            <button class="btn btn-outline" onclick="ActiveQuiz.retrySame()">
-              🔁 Ulangi Kuis Ini
+            <button class="btn btn-outline btn-sm" onclick="ActiveQuiz.retrySame()">
+              Ulangi Kuis Ini
             </button>
-            <a class="btn btn-outline" href="materi.html">
-              📖 Buka Materi Belajar
-            </a>
-            <a class="btn btn-primary" href="game.html" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
-              🎮 Mainkan Mini Game →
+            <a class="btn btn-outline btn-sm" href="materi.html">
+              Buka Materi
             </a>
           </div>
         </div>
@@ -112,10 +123,10 @@ class QuizSession {
         <!-- Actions Bawah -->
         <div class="block-actions">
           <button class="btn btn-outline btn-sm" onclick="ActiveQuiz.resetNew()">
-            🔄 Acak 10 Soal Baru
+            Acak 10 Soal Baru
           </button>
           <button class="btn btn-outline btn-sm" onclick="ActiveQuiz.retrySame()">
-            🔁 Ulangi Kuis
+            Ulangi Kuis
           </button>
         </div>
       </div>
@@ -144,10 +155,11 @@ class QuizSession {
     // Tampilkan Umpan Balik
     const fb = document.getElementById(`fb-${qi}`);
     if (fb) {
+      const safeExp = escapeQuizHTML(q.exp);
       fb.className = `feedback-box show ${isCorrect ? 'correct' : 'wrong'}`;
       fb.innerHTML = isCorrect
-        ? `✅ <strong>Benar!</strong> ${q.exp}`
-        : `❌ <strong>Kurang tepat.</strong> Jawaban yang benar adalah <strong>${LABELS[q.ans]}</strong>. ${q.exp}`;
+        ? `<strong>Benar.</strong> ${safeExp}`
+        : `<strong>Kurang tepat.</strong> Jawaban yang benar adalah <strong>${LABELS[q.ans]}</strong>. ${safeExp}`;
     }
 
     if (isCorrect) this.score++;
@@ -169,7 +181,7 @@ class QuizSession {
 
     // Update Counter di Block
     const badge = document.getElementById('counter-badge');
-    if (badge) badge.textContent = `${answeredCount} / ${total} dijawab`;
+    if (badge) badge.textContent = `${answeredCount} / ${total}`;
 
     // Update Bar Global di Halaman
     const statAnswered = document.getElementById('stat-answered');
@@ -194,27 +206,23 @@ class QuizSession {
     const total      = this.questions.length;
     const finalGrade = Math.round((this.score / total) * 100);
 
-    const iconEl  = document.getElementById('comp-icon');
+    const gradeEl = document.getElementById('comp-grade');
     const titleEl = document.getElementById('comp-title');
     const descEl  = document.getElementById('comp-desc');
     const scoreEl = document.getElementById('comp-score');
 
-    if (scoreEl) {
-      scoreEl.textContent = `Skor Akhir: ${this.score} / ${total} (Nilai: ${finalGrade})`;
-    }
+    if (gradeEl) gradeEl.textContent = `${finalGrade}`;
+    if (scoreEl) scoreEl.textContent = `${this.score} dari ${total} soal dijawab benar`;
 
     if (finalGrade >= 85) {
-      iconEl.textContent = '🏆';
-      titleEl.textContent = 'Luar Biasa!';
-      descEl.textContent = 'Kamu telah menguasai materi pemrograman dengan sangat baik!';
+      if (titleEl) titleEl.textContent = 'Sangat Baik';
+      if (descEl)  descEl.textContent  = 'Kamu telah menguasai materi pemrograman dengan sangat baik.';
     } else if (finalGrade >= 70) {
-      iconEl.textContent = '👏';
-      titleEl.textContent = 'Bagus Sekali!';
-      descEl.textContent = 'Pemahamanmu sudah baik. Terus tingkatkan dengan latihan rutin!';
+      if (titleEl) titleEl.textContent = 'Cukup Baik';
+      if (descEl)  descEl.textContent  = 'Pemahamanmu sudah baik. Terus tingkatkan dengan latihan rutin.';
     } else {
-      iconEl.textContent = '💪';
-      titleEl.textContent = 'Tetap Semangat!';
-      descEl.textContent = 'Kamu bisa mengulang materi di halaman Materi dan mencoba kuis lagi.';
+      if (titleEl) titleEl.textContent = 'Perlu Latihan Lagi';
+      if (descEl)  descEl.textContent  = 'Pelajari kembali bagian materi yang belum dipahami lalu coba lagi.';
     }
 
     card.style.display = 'block';

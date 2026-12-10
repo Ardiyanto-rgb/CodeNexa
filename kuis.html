@@ -27,83 +27,66 @@
   </nav>
 
   <!-- ════════ KUIS PAGE ════════ -->
-  <div class="kuis-page">
+  <main class="kuis-page">
 
-    <!-- Header -->
-    <div class="kuis-page-header fade-in">
-      <span class="badge">✏️ Evaluasi 10 Soal</span>
-      <h1>Kuis Interaktif Pemrograman</h1>
-      <p>
-        Uji pemahamanmu melalui <strong>10 soal pilihan ganda</strong>. Soal diacak langsung dari bank soal lengkap — tekan <strong>Acak 10 Soal Baru</strong> kapan saja untuk mencoba variasi soal berbeda!
+    <!-- Header Ringkas -->
+    <header class="kuis-page-header">
+      <div class="kuis-kicker">Evaluasi &middot; 10 Soal Pilihan Ganda</div>
+      <h1>Kuis Pemrograman</h1>
+      <p class="kuis-lead">
+        Pilih kategori materi lalu jawab 10 soal acak untuk mengukur pemahamanmu.
       </p>
 
-      <!-- Stats Bar -->
-      <div class="stats-bar">
-        <div class="stat-card">
-          <span class="stat-icon">📝</span>
-          <div>
-            <div class="stat-label">Jumlah Soal</div>
-            <div class="stat-value">10 Soal</div>
-          </div>
+      <!-- Strip Metrik Minimalis -->
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">Dijawab</span>
+          <span class="stat-value" id="stat-answered">0 / 10</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-icon">✅</span>
-          <div>
-            <div class="stat-label">Soal Dijawab</div>
-            <div class="stat-value" id="stat-answered">0 / 10</div>
-          </div>
+        <span class="stat-divider" aria-hidden="true"></span>
+        <div class="stat-item">
+          <span class="stat-label">Benar</span>
+          <span class="stat-value" id="stat-score">0 / 10</span>
         </div>
-        <div class="stat-card">
-          <span class="stat-icon">🎯</span>
-          <div>
-            <div class="stat-label">Skor Benar</div>
-            <div class="stat-value" id="stat-score">0 / 10</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <span class="stat-icon">⭐</span>
-          <div>
-            <div class="stat-label">Nilai Akhir</div>
-            <div class="stat-value" id="stat-grade">0</div>
-          </div>
+        <span class="stat-divider" aria-hidden="true"></span>
+        <div class="stat-item">
+          <span class="stat-label">Nilai</span>
+          <span class="stat-value stat-accent" id="stat-grade">0</span>
         </div>
       </div>
 
-      <!-- Progress Bar -->
+      <!-- Progress Bar Tipis -->
       <div class="progress-bar-container">
         <div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div>
       </div>
-    </div>
+    </header>
 
-    <!-- Tab Filter / Pemilihan Kategori -->
-    <div class="tab-row" id="tab-row" role="tablist">
-      <button class="tab-btn active" data-tab="gabungan" onclick="switchCategory('gabungan')">🎯 Semua Materi (10 Soal)</button>
-      <button class="tab-btn" data-tab="bab1" onclick="switchCategory('bab1')">Bab 1: Algoritma</button>
-      <button class="tab-btn" data-tab="bab2" onclick="switchCategory('bab2')">Bab 2: Cara Kerja Web</button>
-      <button class="tab-btn" data-tab="bab3" onclick="switchCategory('bab3')">Bab 3: HTML</button>
-      <button class="tab-btn" data-tab="bab4" onclick="switchCategory('bab4')">Bab 4: CSS</button>
-      <button class="tab-btn" data-tab="bab5" onclick="switchCategory('bab5')">Bab 5: JavaScript</button>
-      <button class="tab-btn" data-tab="bab6" onclick="switchCategory('bab6')">Bab 6: Web App</button>
-      <button class="tab-btn" data-tab="bab7" onclick="switchCategory('bab7')">Bab 7: Etika &amp; Keamanan</button>
+    <!-- Tab Filter Kategori -->
+    <div class="tab-row" id="tab-row" role="tablist" aria-label="Kategori Soal">
+      <button class="tab-btn active" data-tab="gabungan" onclick="switchCategory('gabungan')">Semua Materi</button>
+      <button class="tab-btn" data-tab="bab1" onclick="switchCategory('bab1')">Bab 1 &middot; Algoritma</button>
+      <button class="tab-btn" data-tab="bab2" onclick="switchCategory('bab2')">Bab 2 &middot; Web</button>
+      <button class="tab-btn" data-tab="bab3" onclick="switchCategory('bab3')">Bab 3 &middot; HTML</button>
+      <button class="tab-btn" data-tab="bab4" onclick="switchCategory('bab4')">Bab 4 &middot; CSS</button>
+      <button class="tab-btn" data-tab="bab5" onclick="switchCategory('bab5')">Bab 5 &middot; JavaScript</button>
+      <button class="tab-btn" data-tab="bab6" onclick="switchCategory('bab6')">Bab 6 &middot; Aplikasi</button>
+      <button class="tab-btn" data-tab="bab7" onclick="switchCategory('bab7')">Bab 7 &middot; Etika</button>
     </div>
 
     <!-- ─── Quiz Session Block (10 Soal) ─── -->
     <div id="quiz-active-block"></div>
 
-    <!-- Back to Materi & Go to Game -->
-    <div class="quiz-bottom-nav" style="margin-top: 40px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-      <a class="btn btn-outline" href="materi.html">← Kembali ke Materi</a>
-      <a class="btn btn-primary" href="game.html" style="display: inline-flex; align-items: center; gap: 8px;">
-        <span>🎮</span>
-        <span>Lanjut Main Mini Game &rarr;</span>
-      </a>
+    <!-- Navigasi Bawah -->
+    <div class="quiz-bottom-nav">
+      <a class="quiz-nav-link" href="materi.html">&larr; Kembali ke Materi</a>
+      <a class="btn btn-primary btn-sm" href="game.html">Lanjut ke Mini Game &rarr;</a>
     </div>
 
-  </div>
+  </main>
 
   <!-- ════════ FOOTER ════════ -->
   <footer>
-    &copy; 2026 CodeNexa &nbsp;·&nbsp; Informatika SMA &nbsp;·&nbsp; Developer ArrZzz
+    &copy; 2026 CodeNexa &nbsp;&middot;&nbsp; Informatika SMA &nbsp;&middot;&nbsp; Developer ArrZzz
   </footer>
 
   <!-- Scripts -->
@@ -112,30 +95,28 @@
   <script src="js/quiz.js"></script>
   <script>
     const BAB_TITLES = {
-      'gabungan': 'Kuis 10 Soal — Gabungan Semua Materi',
-      'bab1':     'Kuis 10 Soal — Bab 1: Dasar Algoritma & Pemrograman',
-      'bab2':     'Kuis 10 Soal — Bab 2: Bagaimana Web Bekerja',
-      'bab3':     'Kuis 10 Soal — Bab 3: HTML — Struktur Halaman Web',
-      'bab4':     'Kuis 10 Soal — Bab 4: CSS — Tampilan & Tata Letak',
-      'bab5':     'Kuis 10 Soal — Bab 5: JavaScript — Interaktivitas Web',
-      'bab6':     'Kuis 10 Soal — Bab 6: Dari Web ke Aplikasi',
-      'bab7':     'Kuis 10 Soal — Bab 7: Etika, Keamanan & Lisensi'
+      'gabungan': 'Gabungan Semua Materi',
+      'bab1':     'Bab 1 — Dasar Algoritma & Pemrograman',
+      'bab2':     'Bab 2 — Bagaimana Web Bekerja',
+      'bab3':     'Bab 3 — HTML: Struktur Halaman Web',
+      'bab4':     'Bab 4 — CSS: Tampilan & Tata Letak',
+      'bab5':     'Bab 5 — JavaScript: Interaktivitas Web',
+      'bab6':     'Bab 6 — Dari Web ke Aplikasi',
+      'bab7':     'Bab 7 — Etika, Keamanan & Lisensi'
     };
 
     function switchCategory(key) {
-      // Update tab aktif
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === key);
       });
 
       const pool  = key === 'gabungan' ? ALL_QUESTIONS : (QUIZ_DATA[key] || ALL_QUESTIONS);
-      const title = BAB_TITLES[key] || 'Kuis 10 Soal Interaktif';
+      const title = BAB_TITLES[key] || 'Kuis 10 Soal';
 
       ActiveQuiz.init(pool, title, key);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Default: 10 Soal Gabungan dari Semua Materi
       switchCategory('gabungan');
     });
   </script>
