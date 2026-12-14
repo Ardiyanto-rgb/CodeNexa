@@ -538,42 +538,20 @@ main.hero-main {
   flex-shrink: 0;
 }
 
-/* ─── Smooth Editorial Entrance & Exit ─── */
-@keyframes heroItemEnter {
-  from { opacity: 0; transform: translateY(12px); }
+/* ─── Smooth Unified Entrance & Exit ─── */
+@keyframes welcomeReveal {
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes heroVisualEnter {
-  from { opacity: 0; transform: translateY(10px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-body.welcome-body .navbar-wrapper {
-  animation: heroItemEnter 0.4s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
-}
-
-body.welcome-body .hero-title {
-  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.06s both;
-}
-
-body.welcome-body .hero-subtitle {
-  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.12s both;
-}
-
-body.welcome-body .hero-cta-wrapper {
-  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.18s both;
-}
-
-body.welcome-body .category-marquee {
-  animation: heroItemEnter 0.48s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.24s both;
-}
-
-body.welcome-body .hero-visual {
-  animation: heroVisualEnter 0.52s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.14s both;
+body.welcome-body .navbar-wrapper,
+body.welcome-body main.hero-main,
+body.welcome-body .simple-landing-footer {
+  animation: welcomeReveal 0.42s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 body.welcome-body.page-leaving .navbar-wrapper,
+body.welcome-body.page-leaving main.hero-main,
 body.welcome-body.page-leaving .simple-landing-footer {
   animation: pageLeave 0.2s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
   pointer-events: none;

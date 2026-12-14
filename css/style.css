@@ -462,12 +462,9 @@ footer {
   to   { opacity: 0; transform: translateY(-6px); }
 }
 
-main {
-  animation: pageEnter 0.34s var(--ease-smooth) both;
-}
-
+main,
 footer {
-  animation: pageEnter 0.34s var(--ease-smooth) 0.04s both;
+  animation: pageEnter 0.36s var(--ease-smooth) both;
 }
 
 body.page-leaving main,
