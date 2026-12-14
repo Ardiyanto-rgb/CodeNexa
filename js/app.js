@@ -115,3 +115,37 @@ document.addEventListener('click', (e) => {
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+/* ─── Interaksi Maskot Sonic di Beranda ─── */
+(function initSonicMascot() {
+  const btn = document.getElementById('sonic-mascot-btn');
+  const bubble = document.getElementById('sonic-bubble');
+  if (!btn || !bubble) return;
+
+  const messages = [
+    'Ayo mulai ngoding! ⚡',
+    'Siap taklukkan 7 Bab? 👍',
+    'Pahami logika, baru kode!',
+    'Coba Kuis & Mini Game yuk!'
+  ];
+  let idx = 0;
+  let hideTimer = null;
+
+  btn.addEventListener('click', () => {
+    idx = (idx + 1) % messages.length;
+    bubble.textContent = messages[idx];
+
+    btn.classList.remove('is-hopping');
+    void btn.offsetWidth;
+    btn.classList.add('is-hopping', 'show-bubble');
+
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      btn.classList.remove('show-bubble');
+    }, 2400);
+  });
+
+  btn.addEventListener('animationend', () => {
+    btn.classList.remove('is-hopping');
+  });
+})();

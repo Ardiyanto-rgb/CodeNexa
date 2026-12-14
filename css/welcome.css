@@ -344,13 +344,149 @@ main.hero-main {
   justify-content: center;
 }
 
+.hero-visual-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 470px;
+  padding-right: 54px;
+  box-sizing: border-box;
+}
+
 .hero-illustration-img {
   width: 100%;
-  max-width: 420px;
-  max-height: 54vh;
+  max-width: 390px;
+  max-height: 50vh;
   object-fit: contain;
   height: auto;
   display: block;
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 60%, transparent 100%);
+}
+
+/* ─── Maskot Sonic Interaktif di Beranda ─── */
+@keyframes sonicFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+@keyframes sonicHop {
+  0%   { transform: translateY(0) scale(1); }
+  35%  { transform: translateY(-10px) scale(1.06) rotate(-2deg); }
+  70%  { transform: translateY(1px) scale(0.98) rotate(1deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.sonic-mascot-wrap {
+  position: absolute;
+  right: 2px;
+  bottom: 4px;
+  width: 146px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+  outline: none;
+}
+
+.sonic-mascot-wrap:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+.sonic-glow {
+  position: absolute;
+  inset: 14% 8% 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(147, 197, 253, 0.08) 60%, transparent 100%);
+  filter: blur(8px);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sonic-mascot-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(29, 78, 216, 0.2));
+  animation: sonicFloat 4.2s ease-in-out infinite;
+  transition: filter 0.25s ease, transform 0.25s var(--ease-smooth, ease);
+}
+
+.sonic-shadow {
+  position: relative;
+  z-index: 1;
+  width: 68%;
+  height: 10px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.2) 0%, transparent 72%);
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sonic-mascot-wrap:hover .sonic-mascot-img {
+  filter: drop-shadow(0 12px 18px rgba(37, 99, 235, 0.3));
+  transform: translateY(-3px) scale(1.03);
+}
+
+.sonic-mascot-wrap:hover .sonic-glow {
+  transform: scale(1.12);
+}
+
+.sonic-mascot-wrap:active .sonic-mascot-img {
+  transform: scale(0.95);
+}
+
+.sonic-mascot-wrap.is-hopping .sonic-mascot-img {
+  animation: sonicHop 0.48s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.sonic-bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 4px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #0f172a;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transform-origin: bottom right;
+  transition: opacity 0.22s var(--ease-smooth, ease),
+              transform 0.24s var(--ease-smooth, ease);
+  z-index: 4;
+}
+
+.sonic-mascot-wrap:hover .sonic-bubble,
+.sonic-mascot-wrap.show-bubble .sonic-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonic-mascot-img {
+    animation: none;
+  }
 }
 
 /* ─── Footer kredit pengembang ─── */
@@ -474,9 +610,27 @@ body.welcome-body.page-leaving .simple-landing-footer {
     order: -1;
   }
 
+  .hero-visual-stage {
+    max-width: 304px;
+    padding-right: 48px;
+    margin: 0 auto;
+  }
+
   .hero-illustration-img {
-    max-width: 240px;
-    max-height: 28vh;
+    max-width: 226px;
+    max-height: 25vh;
+  }
+
+  .sonic-mascot-wrap {
+    width: 102px;
+    right: 2px;
+    bottom: 0;
+  }
+
+  .sonic-bubble {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    right: 0;
   }
 }
 
@@ -524,9 +678,25 @@ body.welcome-body.page-leaving .simple-landing-footer {
     gap: 14px;
   }
 
+  .hero-visual-stage {
+    max-width: 266px;
+    padding-right: 44px;
+  }
+
   .hero-illustration-img {
-    max-width: 195px;
-    max-height: 23vh;
+    max-width: 194px;
+    max-height: 21vh;
+  }
+
+  .sonic-mascot-wrap {
+    width: 90px;
+    right: 2px;
+    bottom: 0;
+  }
+
+  .sonic-bubble {
+    font-size: 0.65rem;
+    padding: 4px 9px;
   }
 
   .hero-title {
@@ -568,9 +738,20 @@ body.welcome-body.page-leaving .simple-landing-footer {
     padding: 8px 16px 4px;
   }
 
+  .hero-visual-stage {
+    max-width: 214px;
+    padding-right: 36px;
+  }
+
   .hero-illustration-img {
-    max-width: 150px;
-    max-height: 19vh;
+    max-width: 152px;
+    max-height: 17vh;
+  }
+
+  .sonic-mascot-wrap {
+    width: 72px;
+    right: 0;
+    bottom: 0;
   }
 
   .hero-title {
