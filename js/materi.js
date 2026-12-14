@@ -49,6 +49,33 @@ function syncSyllabusProgress() {
 }
 
 /* ─── Accordion Silabus Tujuan Pembelajaran ─── */
+function closeSyllabusPanel(item, trigger, panel) {
+  item.classList.remove('is-open');
+  trigger.setAttribute('aria-expanded', 'false');
+  clearTimeout(panel._hideTimer);
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    panel.hidden = true;
+    return;
+  }
+
+  panel._hideTimer = setTimeout(() => {
+    if (!item.classList.contains('is-open')) {
+      panel.hidden = true;
+    }
+  }, 320);
+}
+
+function openSyllabusPanel(item, trigger, panel) {
+  clearTimeout(panel._hideTimer);
+  panel.hidden = false;
+  // Force reflow agar transisi grid-template-rows dari 0fr -> 1fr selalu berjalan mulus
+  void panel.offsetHeight;
+  item.classList.add('is-open');
+  trigger.setAttribute('aria-expanded', 'true');
+}
+
 function toggleSyllabus(idx) {
   const items = document.querySelectorAll('.syllabus-item');
   items.forEach(item => {
@@ -59,13 +86,10 @@ function toggleSyllabus(idx) {
 
     if (itemCh === idx) {
       const willOpen = !item.classList.contains('is-open');
-      item.classList.toggle('is-open', willOpen);
-      trigger.setAttribute('aria-expanded', String(willOpen));
-      panel.hidden = !willOpen;
-    } else {
-      item.classList.remove('is-open');
-      trigger.setAttribute('aria-expanded', 'false');
-      panel.hidden = true;
+      if (willOpen) openSyllabusPanel(item, trigger, panel);
+      else closeSyllabusPanel(item, trigger, panel);
+    } else if (item.classList.contains('is-open')) {
+      closeSyllabusPanel(item, trigger, panel);
     }
   });
 }
@@ -82,12 +106,14 @@ function closeSidebar() {
 }
 
 /* ─── Chapter Navigation ─── */
-function showChapter(idx) {
-  // Hide all chapters
-  document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+let chapterSwitchTimer = null;
+
+function activateChapterImmediate(idx) {
+  document.querySelectorAll('.chapter').forEach(c => {
+    c.classList.remove('active', 'is-leaving');
+  });
   document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
 
-  // Show target chapter
   const chapter = document.getElementById('ch' + idx);
   const sideBtn = document.querySelector(`.sidebar-item[data-ch="${idx}"]`);
 
@@ -99,9 +125,40 @@ function showChapter(idx) {
   } else {
     syncSyllabusProgress();
   }
+}
+
+function showChapter(idx, immediate = false) {
+  const targetChapter = document.getElementById('ch' + idx);
+  const currentActive = document.querySelector('.chapter.active');
+
+  clearTimeout(chapterSwitchTimer);
+
+  // Perbarui highlight sidebar segera agar klik terasa responsif
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  const sideBtn = document.querySelector(`.sidebar-item[data-ch="${idx}"]`);
+  if (sideBtn) sideBtn.classList.add('active');
 
   closeSidebar();
+
+  if (currentActive && currentActive === targetChapter) {
+    currentActive.classList.remove('is-leaving');
+    scrollToTop();
+    return;
+  }
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (immediate || !currentActive || prefersReduced) {
+    activateChapterImmediate(idx);
+    if (!immediate) scrollToTop();
+    return;
+  }
+
+  currentActive.classList.add('is-leaving');
   scrollToTop();
+
+  chapterSwitchTimer = setTimeout(() => {
+    activateChapterImmediate(idx);
+  }, 160);
 }
 
 /* ─── Init on DOM ready ─── */
@@ -113,6 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '#bab4': 3, '#bab5': 4, '#bab6': 5, '#bab7': 6
   };
   const startIdx = hashMap[window.location.hash] ?? 'tujuan';
-  showChapter(startIdx);
+  showChapter(startIdx, true);
   syncSyllabusProgress();
 });

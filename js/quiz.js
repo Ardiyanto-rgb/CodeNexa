@@ -265,23 +265,76 @@ class QuizSession {
     }
 
     card.style.display = 'block';
+    card.classList.remove('is-visible');
+    void card.offsetWidth;
+    card.classList.add('is-visible');
     card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  refreshWithTransition(beforeRender) {
+    const block = document.querySelector(`#${this.containerId} .quiz-block`);
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!block || prefersReduced) {
+      beforeRender();
+      this.render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    block.classList.add('is-refreshing');
+    setTimeout(() => {
+      beforeRender();
+      this.render();
+      const newBlock = document.querySelector(`#${this.containerId} .quiz-block`);
+      if (newBlock) newBlock.classList.add('quiz-view-entering');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 160);
+  }
+
   resetNew() {
-    this.questions = pickRandomQuestions(this.pool, this.count);
-    this.render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.refreshWithTransition(() => {
+      this.questions = pickRandomQuestions(this.pool, this.count);
+    });
   }
 
   retrySame() {
-    this.render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.refreshWithTransition(() => {});
   }
 }
 
 /* ─── Controller Katalog & Sesi Kuis ─── */
 let currentQuizSession = null;
+let quizViewTimer = null;
+
+function switchQuizView(fromEl, toEl, onBeforeShow) {
+  clearTimeout(quizViewTimer);
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const showTarget = () => {
+    if (fromEl) {
+      fromEl.classList.remove('quiz-view-leaving', 'quiz-view-entering');
+      fromEl.hidden = true;
+    }
+    if (typeof onBeforeShow === 'function') onBeforeShow();
+    if (toEl) {
+      toEl.hidden = false;
+      toEl.classList.remove('quiz-view-leaving', 'quiz-view-entering');
+      void toEl.offsetWidth;
+      toEl.classList.add('quiz-view-entering');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (!fromEl || fromEl.hidden || prefersReduced) {
+    showTarget();
+    return;
+  }
+
+  fromEl.classList.remove('quiz-view-entering');
+  fromEl.classList.add('quiz-view-leaving');
+  quizViewTimer = setTimeout(showTarget, 160);
+}
 
 const ActiveQuiz = {
   renderCatalog() {
@@ -345,28 +398,25 @@ const ActiveQuiz = {
 
     const catalogView = document.getElementById('quiz-catalog-view');
     const sessionView = document.getElementById('quiz-session-view');
-    if (catalogView) catalogView.hidden = true;
-    if (sessionView) sessionView.hidden = false;
 
-    currentQuizSession = new QuizSession({
-      containerId: 'quiz-active-block',
-      pool: pool,
-      count: 10,
-      title: item.title,
-      babKey: key
+    switchQuizView(catalogView, sessionView, () => {
+      currentQuizSession = new QuizSession({
+        containerId: 'quiz-active-block',
+        pool: pool,
+        count: 10,
+        title: item.title,
+        babKey: key
+      });
     });
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   },
 
   backToCatalog() {
     const catalogView = document.getElementById('quiz-catalog-view');
     const sessionView = document.getElementById('quiz-session-view');
-    if (sessionView) sessionView.hidden = true;
-    if (catalogView) catalogView.hidden = false;
 
-    this.renderCatalog();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    switchQuizView(sessionView, catalogView, () => {
+      this.renderCatalog();
+    });
   },
 
   answer(qi, selected) {

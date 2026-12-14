@@ -176,6 +176,23 @@ const SoundFX = {
   }
 };
 
+function hideGameModal(modalId = 'game-modal') {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.add('is-hidden');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+function showGameModal(html, modalId = 'game-modal') {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  if (typeof html === 'string') modal.innerHTML = html;
+  modal.style.display = 'flex';
+  void modal.offsetWidth;
+  modal.classList.remove('is-hidden');
+  modal.removeAttribute('aria-hidden');
+}
+
 /* ─── 2. GAME 1: BUG SMASHER ─── */
 const BugSmasher = {
   score: 0,
@@ -310,7 +327,7 @@ const BugSmasher = {
   },
 
   start() {
-    document.getElementById('game-modal').style.display = 'none';
+    hideGameModal();
     this.score = 0;
     this.timeLeft = 30;
     this.combo = 0;
@@ -345,8 +362,7 @@ const BugSmasher = {
 
     SoundFX.play('win');
 
-    const modal = document.getElementById('game-modal');
-    modal.innerHTML = `
+    showGameModal(`
       <div class="game-modal-icon">🏆</div>
       <h2 class="game-modal-title">Waktu Habis!</h2>
       <div class="game-score-banner">Skor Kamu: ${this.score} Poin</div>
@@ -358,8 +374,7 @@ const BugSmasher = {
       <button class="btn-game-play" onclick="BugSmasher.start()">
         🔄 Main Lagi
       </button>
-    `;
-    modal.style.display = 'flex';
+    `);
   },
 
   updateStats() {
@@ -454,8 +469,7 @@ const MemoryGame = {
   },
 
   start() {
-    const modal = document.getElementById('game-modal');
-    if (modal) modal.style.display = 'none';
+    hideGameModal();
 
     this.clearMatchTimeout();
     this.matchedPairs = 0;
@@ -585,9 +599,7 @@ const MemoryGame = {
     GameBGM.stop();
     SoundFX.play('win');
 
-    const modal = document.getElementById('game-modal');
-    if (!modal) return;
-    modal.innerHTML = `
+    showGameModal(`
       <div class="game-modal-icon">🎉</div>
       <h2 class="game-modal-title">Hebat! Semua Pasangan Ditemukan</h2>
       <div class="game-score-banner">${this.turns} Langkah • Waktu: ${this.seconds} Detik</div>
@@ -597,8 +609,7 @@ const MemoryGame = {
       <button class="btn-game-play" onclick="MemoryGame.start()">
         🔄 Main Lagi
       </button>
-    `;
-    modal.style.display = 'flex';
+    `);
   },
 
   updateStats() {
@@ -664,7 +675,7 @@ const SpeedCode = {
   },
 
   start() {
-    document.getElementById('game-modal').style.display = 'none';
+    hideGameModal();
     this.currentIndex = 0;
     this.score = 0;
     this.streak = 0;
@@ -680,15 +691,23 @@ const SpeedCode = {
     }
 
     const q = this.questions[this.currentIndex];
-    document.getElementById('speed-code').textContent = q.code;
-    document.getElementById('speed-question').textContent = q.q;
-
+    const codeEl = document.getElementById('speed-code');
+    const qEl = document.getElementById('speed-question');
     const optsContainer = document.getElementById('speed-options');
+
+    codeEl.textContent = q.code;
+    qEl.textContent = q.q;
     optsContainer.innerHTML = q.opts.map((opt, i) => `
       <button class="speed-opt-btn" id="sopt-${i}" onclick="SpeedCode.answer(${i})">
-        ${opt}
+        ${escapeHTML(opt)}
       </button>
     `).join('');
+
+    [codeEl, qEl, optsContainer].forEach(el => {
+      el.classList.remove('speed-prompt-enter');
+      void el.offsetWidth;
+      el.classList.add('speed-prompt-enter');
+    });
 
     this.startTimer();
     this.updateStats();
@@ -761,8 +780,7 @@ const SpeedCode = {
   finish() {
     GameBGM.stop();
     SoundFX.play('win');
-    const modal = document.getElementById('game-modal');
-    modal.innerHTML = `
+    showGameModal(`
       <div class="game-modal-icon">🏆</div>
       <h2 class="game-modal-title">Tebak Kilat Selesai!</h2>
       <div class="game-score-banner">Total Skor: ${this.score} Poin</div>
@@ -772,8 +790,7 @@ const SpeedCode = {
       <button class="btn-game-play" onclick="SpeedCode.start()">
         🔄 Main Lagi
       </button>
-    `;
-    modal.style.display = 'flex';
+    `);
   },
 
   updateStats() {
@@ -791,11 +808,13 @@ const SpeedCode = {
 
 /* ─── 5. Controller Pengganti Game ─── */
 let activeGame = 'bug';
+let gameSwitchTimer = null;
 
-function setGameMode(mode) {
+function setGameMode(mode, immediate = false) {
   activeGame = mode;
 
   // Bersihkan timer lama & hentikan musik game sebelumnya
+  clearTimeout(gameSwitchTimer);
   clearInterval(BugSmasher.timerInterval);
   clearTimeout(BugSmasher.peepTimeout);
   clearInterval(MemoryGame.timerInterval);
@@ -803,7 +822,7 @@ function setGameMode(mode) {
   clearInterval(SpeedCode.timer);
   GameBGM.stop();
 
-  // Update tabs
+  // Update tabs segera agar klik terasa responsif
   document.querySelectorAll('.game-tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.game === mode);
   });
@@ -812,30 +831,49 @@ function setGameMode(mode) {
   const stat2Label = document.getElementById('stat-2-label');
   const stat3Label = document.getElementById('stat-3-label');
   const stat4Label = document.getElementById('stat-4-label');
+  const stage = document.getElementById('game-stage');
 
-  if (mode === 'bug') {
-    stat1Label.textContent = 'Skor';
-    stat2Label.textContent = 'Sisa Waktu';
-    stat3Label.textContent = 'Combo';
-    stat4Label.textContent = 'Rekor Terbaik';
-    BugSmasher.init();
-  } else if (mode === 'memory') {
-    stat1Label.textContent = 'Pasangan';
-    stat2Label.textContent = 'Waktu';
-    stat3Label.textContent = 'Langkah';
-    stat4Label.textContent = 'Target';
-    MemoryGame.init();
-  } else if (mode === 'speed') {
-    stat1Label.textContent = 'Skor';
-    stat2Label.textContent = 'Soal';
-    stat3Label.textContent = 'Streak';
-    stat4Label.textContent = 'Mode';
-    SpeedCode.init();
+  const mountMode = () => {
+    if (mode === 'bug') {
+      stat1Label.textContent = 'Skor';
+      stat2Label.textContent = 'Sisa Waktu';
+      stat3Label.textContent = 'Combo';
+      stat4Label.textContent = 'Rekor Terbaik';
+      BugSmasher.init();
+    } else if (mode === 'memory') {
+      stat1Label.textContent = 'Pasangan';
+      stat2Label.textContent = 'Waktu';
+      stat3Label.textContent = 'Langkah';
+      stat4Label.textContent = 'Target';
+      MemoryGame.init();
+    } else if (mode === 'speed') {
+      stat1Label.textContent = 'Skor';
+      stat2Label.textContent = 'Soal';
+      stat3Label.textContent = 'Streak';
+      stat4Label.textContent = 'Mode';
+      SpeedCode.init();
+    }
+  };
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!stage || immediate || prefersReduced) {
+    mountMode();
+    return;
   }
+
+  stage.classList.remove('is-entering');
+  stage.classList.add('is-switching');
+
+  gameSwitchTimer = setTimeout(() => {
+    mountMode();
+    stage.classList.remove('is-switching');
+    void stage.offsetWidth;
+    stage.classList.add('is-entering');
+  }, 150);
 }
 
 // Inisialisasi saat DOM siap
 document.addEventListener('DOMContentLoaded', () => {
   GameBGM.init();
-  setGameMode('bug');
+  setGameMode('bug', true);
 });

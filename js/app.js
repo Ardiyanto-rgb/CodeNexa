@@ -45,8 +45,13 @@ document.addEventListener('click', (e) => {
 
 /* ─── Smooth Page Transition saat klik navigasi internal ─── */
 (function initSmoothTransitions() {
+  let isNavigating = false;
+  let navTimer = null;
+
   // Pastikan state bersih jika user kembali via tombol Back (bfcache)
   window.addEventListener('pageshow', () => {
+    isNavigating = false;
+    clearTimeout(navTimer);
     document.body.classList.remove('page-leaving');
   });
 
@@ -55,28 +60,54 @@ document.addEventListener('click', (e) => {
     if (!link) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('download')) return;
 
     const href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('http')) return;
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('javascript:')
+    ) return;
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(href, window.location.href);
+    } catch (_) {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
 
     // Cek apakah mengarah ke halaman yang sama persis
-    const targetUrl = new URL(href, window.location.href);
     if (targetUrl.pathname === window.location.pathname && targetUrl.hash === window.location.hash) {
       return;
     }
 
     e.preventDefault();
+    if (isNavigating) return;
+    isNavigating = true;
 
-    // Beri efek aktif instan jika klik item bottom-nav
+    // Beri efek aktif instan pada nav-link / bottom-nav agar terasa responsif
     if (link.classList.contains('bottom-nav-item')) {
       document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
       link.classList.add('active');
+    } else if (link.classList.contains('nav-link')) {
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      link.classList.add('active');
+    }
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      window.location.href = href;
+      return;
     }
 
     document.body.classList.add('page-leaving');
-    setTimeout(() => {
+    navTimer = setTimeout(() => {
       window.location.href = href;
-    }, 180);
+    }, 200);
   });
 })();
 

@@ -21,7 +21,7 @@
   position: sticky;
   top: 58px;
   height: calc(100vh - 58px);
-  transition: transform .25s ease;
+  transition: transform 0.32s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .sidebar-section-title {
@@ -47,17 +47,25 @@
   font-size: .875rem;
   font-weight: 500;
   color: var(--muted);
-  transition: background .15s, color .15s;
+  transition: background-color 0.2s var(--ease-smooth, ease),
+              color 0.2s var(--ease-smooth, ease),
+              transform 0.14s var(--ease-smooth, ease);
   border: none;
   background: none;
   text-align: left;
   width: calc(100% - 20px);
   font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .sidebar-item:hover {
   background: #eef2ff;
   color: var(--primary);
+  text-decoration: none;
+}
+
+.sidebar-item:active {
+  transform: scale(0.98);
 }
 
 .sidebar-item.active {
@@ -77,11 +85,15 @@
   font-size: .72rem;
   flex-shrink: 0;
   font-weight: 700;
+  transition: background-color 0.2s var(--ease-smooth, ease),
+              color 0.2s var(--ease-smooth, ease),
+              transform 0.2s var(--ease-smooth, ease);
 }
 
 .sidebar-item.active .item-num {
   background: var(--primary);
   color: #fff;
+  transform: scale(1.04);
 }
 
 .sidebar-divider {
@@ -100,8 +112,25 @@
 }
 
 /* ─── Chapter ─── */
+@keyframes chapterEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chapterLeave {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
+
 .chapter { display: none; }
-.chapter.active { display: block; animation: fadeIn .3s ease; }
+.chapter.active {
+  display: block;
+  animation: chapterEnter 0.34s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.chapter.active.is-leaving {
+  animation: chapterLeave 0.16s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  pointer-events: none;
+}
 
 .chapter-badge {
   display: inline-block;
@@ -448,7 +477,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.2s ease, color 0.15s ease;
+  transition: transform 0.3s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+              color 0.2s ease;
 }
 
 .syllabus-item.is-open .syl-chevron {
@@ -472,7 +502,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.2s var(--ease-smooth, ease),
+              background-color 0.2s var(--ease-smooth, ease),
+              border-color 0.2s var(--ease-smooth, ease),
+              transform 0.14s var(--ease-smooth, ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .syl-open-btn:hover {
@@ -481,34 +515,41 @@
   color: #ffffff;
 }
 
-/* Panel Rincian Sasaran (Expandable) */
+.syl-open-btn:active {
+  transform: scale(0.95);
+}
+
+/* Panel Rincian Sasaran (Smooth Grid Accordion) */
 .syllabus-panel {
-  border-top: 1px solid var(--card-border);
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  border-top: 1px solid transparent;
   background: rgba(255, 255, 255, 0.88);
+  transition: grid-template-rows 0.32s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+              opacity 0.24s ease,
+              border-color 0.24s ease;
+}
+
+.syllabus-panel[hidden] {
+  display: none;
+}
+
+.syllabus-item.is-open .syllabus-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  border-top-color: var(--card-border);
 }
 
 .syllabus-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 16px 0 61px;
+  transition: padding 0.32s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.syllabus-item.is-open .syllabus-panel-inner {
   padding: 14px 16px 16px 61px;
-}
-
-.syl-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 7px;
-  border: none;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.syl-cta:hover {
-  opacity: 0.9;
 }
 
 .syl-panel-label {
@@ -549,11 +590,20 @@
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.2s var(--ease-smooth, ease),
+              transform 0.14s var(--ease-smooth, ease),
+              box-shadow 0.2s var(--ease-smooth, ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .syl-cta:hover {
   background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+}
+
+.syl-cta:active {
+  transform: translateY(0) scale(0.97);
 }
 
 /* Footer aksi bawah daftar bab */
@@ -674,6 +724,10 @@
   }
 
   .syllabus-panel-inner {
+    padding: 0 14px;
+  }
+
+  .syllabus-item.is-open .syllabus-panel-inner {
     padding: 12px 14px 14px 14px;
   }
 }

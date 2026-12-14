@@ -103,13 +103,15 @@
   border: 1px solid var(--card-border);
   border-radius: 13px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.22s var(--ease-smooth, ease),
+              box-shadow 0.22s var(--ease-smooth, ease),
+              transform 0.22s var(--ease-smooth, ease);
 }
 
 .quiz-card:hover {
   border-color: var(--card-border-hover);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
 }
 
 /* Warna soft per bab (senada dengan materi.css) */
@@ -274,15 +276,22 @@
   font-weight: 650;
   font-family: inherit;
   cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+  transition: opacity 0.18s ease,
+              transform 0.15s var(--ease-smooth, ease),
+              background-color 0.2s var(--ease-smooth, ease),
+              border-color 0.2s var(--ease-smooth, ease),
+              box-shadow 0.2s var(--ease-smooth, ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .qcard-start-btn:hover {
-  opacity: 0.9;
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
 
 .qcard-start-btn:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.95);
 }
 
 .quiz-card.is-done .qcard-start-btn {
@@ -318,12 +327,21 @@
   font-weight: 650;
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.2s var(--ease-smooth, ease),
+              color 0.2s var(--ease-smooth, ease),
+              background-color 0.2s var(--ease-smooth, ease),
+              transform 0.14s var(--ease-smooth, ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .session-back-btn:hover {
   border-color: #0f172a;
   color: #0f172a;
+  background: #f8fafc;
+}
+
+.session-back-btn:active {
+  transform: scale(0.96);
 }
 
 .session-stats {
@@ -347,7 +365,37 @@
   height: 100%;
   background: #2563eb;
   border-radius: 999px;
-  transition: width 0.35s ease;
+  transition: width 0.42s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* ─── Quiz View & Block Transitions ─── */
+@keyframes quizViewEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes quizViewLeave {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes feedbackReveal {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes completionReveal {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.quiz-view-entering {
+  animation: quizViewEnter 0.32s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.quiz-view-leaving {
+  animation: quizViewLeave 0.16s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  pointer-events: none;
 }
 
 /* ─── Quiz Block ─── */
@@ -356,6 +404,12 @@
   border: 1px solid #e5e7eb;
   border-radius: 10px;
   padding: 24px 26px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.quiz-block.is-refreshing {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 .quiz-block-header {
@@ -405,12 +459,18 @@
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .quiz-mini-action:hover {
   border-color: #0f172a;
   color: #0f172a;
+  background: #f8fafc;
+}
+
+.quiz-mini-action:active {
+  transform: scale(0.95);
 }
 
 /* ─── Question ─── */
@@ -461,13 +521,23 @@
   color: #1e293b;
   text-align: left;
   font-family: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.2s var(--ease-smooth, ease),
+              background-color 0.2s var(--ease-smooth, ease),
+              box-shadow 0.2s var(--ease-smooth, ease),
+              transform 0.14s var(--ease-smooth, ease);
   width: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .opt-btn:hover:not(.disabled) {
   border-color: #94a3b8;
   background: #f8fafc;
+  transform: translateX(2px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.opt-btn:active:not(.disabled) {
+  transform: scale(0.985);
 }
 
 .opt-btn.correct {
@@ -535,7 +605,10 @@
   border-left: 3px solid transparent;
 }
 
-.feedback-box.show { display: block; }
+.feedback-box.show {
+  display: block;
+  animation: feedbackReveal 0.26s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
 
 .feedback-box.correct {
   background: #f0fdf4;
@@ -557,6 +630,10 @@
   border-radius: 10px;
   padding: 28px 22px;
   text-align: center;
+}
+
+.completion-card.is-visible {
+  animation: completionReveal 0.36s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .completion-kicker {
