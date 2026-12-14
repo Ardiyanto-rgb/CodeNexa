@@ -80,7 +80,7 @@ body {
   display: block;
 }
 
-main, .layout {
+main {
   position: relative;
   z-index: 2;
 }
@@ -430,14 +430,14 @@ footer {
   display: block;
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, .38);
+  background: rgba(15, 23, 42, .34);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
-  z-index: 89;
+  z-index: 95;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s var(--ease-smooth), visibility 0.28s var(--ease-smooth);
+  transition: opacity 0.26s var(--ease-smooth), visibility 0.26s var(--ease-smooth);
 }
 
 .overlay.show {
@@ -462,7 +462,7 @@ footer {
   to   { opacity: 0; transform: translateY(-6px); }
 }
 
-main, .layout {
+main {
   animation: pageEnter 0.34s var(--ease-smooth) both;
 }
 
@@ -471,7 +471,6 @@ footer {
 }
 
 body.page-leaving main,
-body.page-leaving .layout,
 body.page-leaving footer {
   animation: pageLeave 0.2s var(--ease-smooth) forwards;
   pointer-events: none;

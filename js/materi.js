@@ -95,15 +95,38 @@ function toggleSyllabus(idx) {
 }
 
 /* ─── Sidebar Mobile ─── */
+function syncSidebarToggleUI(isOpen) {
+  const toggleBtn = document.getElementById('sidebar-toggle');
+  if (!toggleBtn) return;
+  toggleBtn.classList.toggle('is-open', isOpen);
+  toggleBtn.setAttribute('aria-expanded', String(isOpen));
+}
+
 function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('overlay').classList.toggle('show');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  if (!sidebar || !overlay) return;
+  const isOpen = sidebar.classList.toggle('open');
+  overlay.classList.toggle('show', isOpen);
+  syncSidebarToggleUI(isOpen);
 }
 
 function closeSidebar() {
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('overlay').classList.remove('show');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  if (sidebar) sidebar.classList.remove('open');
+  if (overlay) overlay.classList.remove('show');
+  syncSidebarToggleUI(false);
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && sidebar.classList.contains('open')) {
+      closeSidebar();
+    }
+  }
+});
 
 /* ─── Chapter Navigation ─── */
 let chapterSwitchTimer = null;
