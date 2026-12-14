@@ -181,15 +181,6 @@ main.hero-main {
   min-width: 0;
 }
 
-.hero-kicker {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #64748b;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
 .hero-title {
   display: flex;
   flex-direction: column;
@@ -426,24 +417,20 @@ body.welcome-body .navbar-wrapper {
   animation: heroItemEnter 0.4s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
-body.welcome-body .hero-kicker {
-  animation: heroItemEnter 0.42s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.05s both;
-}
-
 body.welcome-body .hero-title {
-  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.1s both;
+  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.06s both;
 }
 
 body.welcome-body .hero-subtitle {
-  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.15s both;
+  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.12s both;
 }
 
 body.welcome-body .hero-cta-wrapper {
-  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.2s both;
+  animation: heroItemEnter 0.46s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.18s both;
 }
 
 body.welcome-body .category-marquee {
-  animation: heroItemEnter 0.48s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.25s both;
+  animation: heroItemEnter 0.48s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) 0.24s both;
 }
 
 body.welcome-body .hero-visual {
