@@ -673,6 +673,10 @@
 }
 
 /* ─── Mobile Bab Dropdown Menu ─── */
+#sidebar-toggle {
+  display: none;
+}
+
 #sidebar-toggle.is-open {
   background: #eff6ff;
   border-color: #93c5fd;
@@ -680,6 +684,10 @@
 }
 
 @media (max-width: 768px) {
+  #sidebar-toggle {
+    display: inline-flex;
+  }
+
   .layout { flex-direction: column; }
 
   .sidebar {
